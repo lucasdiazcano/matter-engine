@@ -1,0 +1,40 @@
+{
+  "Ice-Branching-Plate.glb": {
+    "bytes": 3094776,
+    "vertices": 77184,
+    "triangles": 103412,
+    "min": [
+      -2.7934999465942383,
+      -0.05550000071525574,
+      -2.4245824813842773
+    ],
+    "max": [
+      2.7934999465942383,
+      0.05550000071525574,
+      2.4245824813842773
+    ],
+    "extensions": [
+      "KHR_materials_transmission",
+      "KHR_materials_ior"
+    ]
+  },
+  "Ice-Column.glb": {
+    "bytes": 415816,
+    "vertices": 14016,
+    "triangles": 13004,
+    "min": [
+      -0.8999999761581421,
+      -2.819999933242798,
+      -0.7967433929443359
+    ],
+    "max": [
+      0.8999999761581421,
+      2.819999933242798,
+      0.7967433929443359
+    ],
+    "extensions": [
+      "KHR_materials_transmission",
+      "KHR_materials_ior"
+    ]
+  }
+}

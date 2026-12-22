@@ -1,0 +1,41 @@
+{
+  "col": {
+    "decoded_frames": 48,
+    "distinct_decoded": 48,
+    "distinct_growth_states": 34,
+    "duration_s": 2,
+    "fps": 24,
+    "start_cells": 19,
+    "end_cells": 6513,
+    "median_mesh_export_s": 0.07405,
+    "intersections": 59101320,
+    "inside_miss_rate": 9.069171382297384e-06,
+    "initial_medium_mismatch_rate": 3.703808984300181e-05
+  },
+  "plate0": {
+    "decoded_frames": 48,
+    "distinct_decoded": 48,
+    "distinct_growth_states": 48,
+    "duration_s": 2,
+    "fps": 24,
+    "start_cells": 19,
+    "end_cells": 30555,
+    "median_mesh_export_s": 0.2533,
+    "intersections": 21436874,
+    "inside_miss_rate": 4.7814807326851855e-05,
+    "initial_medium_mismatch_rate": 6.0176684343062336e-05
+  },
+  "plate1": {
+    "decoded_frames": 48,
+    "distinct_decoded": 48,
+    "distinct_growth_states": 48,
+    "duration_s": 2,
+    "fps": 24,
+    "start_cells": 19,
+    "end_cells": 46445,
+    "median_mesh_export_s": 0.36785,
+    "intersections": 24177416,
+    "inside_miss_rate": 4.446298148652445e-05,
+    "initial_medium_mismatch_rate": 6.799734098962436e-05
+  }
+}

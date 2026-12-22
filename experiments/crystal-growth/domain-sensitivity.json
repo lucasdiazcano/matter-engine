@@ -1,0 +1,9 @@
+{
+  "full_step": 4057,
+  "larger_step": 4039,
+  "volume_jaccard": 0.9628518912643901,
+  "projection_jaccard": 0.961752117293507,
+  "count_full": 30555,
+  "count_larger": 30315,
+  "larger_max_mass_relative_error": 4.7116875872742e-11
+}
