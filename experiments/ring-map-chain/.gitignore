@@ -1,0 +1,8 @@
+__pycache__/
+renders/
+billow_renders/
+native_frames/
+*.mp4
+*.png
+*.npy
+*.md5
