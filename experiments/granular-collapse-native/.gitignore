@@ -1,0 +1,14 @@
+/dem
+/tests
+/grain_trace
+/optical_tests
+/sim/
+/rough-sim/
+/rough-replicate/
+/motion-*/
+/peak-*/
+/*.mp4
+/*.png
+/*.jpg
+/*.log
+/__pycache__/

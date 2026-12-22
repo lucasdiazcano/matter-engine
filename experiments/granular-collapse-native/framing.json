@@ -1,0 +1,20 @@
+{
+  "low": {
+    "max_projected_extent_m": 0.6321183357162787,
+    "half_frame_m": 0.695,
+    "min_margin_m": 0.06288166428372122,
+    "all_mobile_spheres_fit": true
+  },
+  "high": {
+    "max_projected_extent_m": 0.5525925939056897,
+    "half_frame_m": 0.695,
+    "min_margin_m": 0.14240740609431024,
+    "all_mobile_spheres_fit": true
+  },
+  "high-halfdt": {
+    "max_projected_extent_m": 0.6399164350941718,
+    "half_frame_m": 0.695,
+    "min_margin_m": 0.05508356490582811,
+    "all_mobile_spheres_fit": true
+  }
+}
