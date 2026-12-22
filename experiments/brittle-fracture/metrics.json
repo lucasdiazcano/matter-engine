@@ -1,0 +1,580 @@
+{
+  "date": "2026-12-22",
+  "scope": "private local experiment; cost USD 0; no consumer integration",
+  "environment": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "gpu_hardware_verified": false,
+    "cpu_model": "dimensionless",
+    "python": "3.12",
+    "numpy": "2.3.5"
+  },
+  "simulation": {
+    "fracture": {
+      "config": {
+        "nx": 84,
+        "ny": 48,
+        "seed": 32,
+        "stiffness": 1.0,
+        "mass": 1.0,
+        "critical_stretch": 0.065,
+        "disorder": 0.05,
+        "damping": 0.1,
+        "dt": 0.02,
+        "duration": 240.0,
+        "ramp_duration": 120.0,
+        "opening": 1.5,
+        "notch_fraction": 0.22,
+        "frames": 144,
+        "slip_grips": true
+      },
+      "new_failures": 194,
+      "first_rupture": 85.32000000000001,
+      "crack_extent": 0.7005988023952096,
+      "energy_relative_residual": 0.0009305756771831911,
+      "max_force_imbalance": 2.2010171463193728e-14,
+      "removed_reference_area_fraction_if_delete_triangles": 0.03614457831325301,
+      "simulation_seconds": 23.528585338000084,
+      "compact": {
+        "samples": 144,
+        "uncompressed": 2575832,
+        "position_error": 1.525877425301303e-05,
+        "min_signed_triangle_area": 0.009887444126605784,
+        "break_clock_exact": true,
+        "gzip_bytes": 2021177
+      },
+      "final_connected_components": 1
+    },
+    "control": {
+      "config": {
+        "nx": 84,
+        "ny": 48,
+        "seed": 32,
+        "stiffness": 1.0,
+        "mass": 1.0,
+        "critical_stretch": 0.065,
+        "disorder": 0.05,
+        "damping": 0.1,
+        "dt": 0.02,
+        "duration": 240.0,
+        "ramp_duration": 120.0,
+        "opening": 0.8,
+        "notch_fraction": 0.22,
+        "frames": 144,
+        "slip_grips": true
+      },
+      "new_failures": 0,
+      "first_rupture": null,
+      "crack_extent": 0.0,
+      "energy_relative_residual": 3.7173720377488167e-09,
+      "max_force_imbalance": 1.2706849461530112e-14,
+      "removed_reference_area_fraction_if_delete_triangles": 0.004742373750320431,
+      "simulation_seconds": 20.80862830000001,
+      "compact": {
+        "samples": 144,
+        "uncompressed": 2575832,
+        "position_error": 1.5258785060145996e-05,
+        "min_signed_triangle_area": 0.06984436444494073,
+        "break_clock_exact": true,
+        "gzip_bytes": 1939646
+      },
+      "final_connected_components": 1
+    }
+  },
+  "numerical_variants": [
+    {
+      "name": "dt08",
+      "seconds": 4.974319591999915,
+      "new_failures": 166,
+      "first_rupture": 85.36,
+      "extent": 0.6766467065868264,
+      "balance_relative": 0.0032069938866830807,
+      "max_force_imbalance": 1.786418235560916e-14
+    },
+    {
+      "name": "dt04",
+      "seconds": 8.570536444000027,
+      "new_failures": 173,
+      "first_rupture": 85.32000000000001,
+      "extent": 0.6946107784431138,
+      "balance_relative": 0.0016966030209063197,
+      "max_force_imbalance": 1.8166024240429124e-14
+    },
+    {
+      "name": "dt02",
+      "seconds": 17.315706221000028,
+      "new_failures": 194,
+      "first_rupture": 85.32000000000001,
+      "extent": 0.7005988023952096,
+      "balance_relative": 0.0009305756771831911,
+      "max_force_imbalance": 1.359329315775426e-14
+    },
+    {
+      "name": "seed33",
+      "seconds": 4.572926343000063,
+      "new_failures": 210,
+      "first_rupture": 85.04,
+      "extent": 0.7005988023952096,
+      "balance_relative": 0.004862295815513993,
+      "max_force_imbalance": 1.8377660504498294e-14
+    },
+    {
+      "name": "seed34",
+      "seconds": 4.465287052000008,
+      "new_failures": 200,
+      "first_rupture": 82.88,
+      "extent": 0.7005988023952096,
+      "balance_relative": 0.004485548942840206,
+      "max_force_imbalance": 1.3183898417423734e-14
+    },
+    {
+      "name": "low",
+      "seconds": 4.318827322999937,
+      "new_failures": 0,
+      "first_rupture": null,
+      "extent": 0.0,
+      "balance_relative": 2.857450905883489e-07,
+      "max_force_imbalance": 8.409939411535561e-15
+    },
+    {
+      "name": "clamped",
+      "seconds": 4.474725304000003,
+      "new_failures": 210,
+      "first_rupture": 84.24,
+      "extent": 0.7305389221556886,
+      "balance_relative": 0.004116996478339709,
+      "max_force_imbalance": 1.7090495685323503e-14
+    },
+    {
+      "name": "finer",
+      "seconds": 10.03932768300001,
+      "new_failures": 341,
+      "first_rupture": 108.32000000000001,
+      "extent": 0.6816143497757847,
+      "balance_relative": 0.003431922525134581,
+      "max_force_imbalance": 2.4778790130852713e-14
+    }
+  ],
+  "packed_motion_vs_frame_cache": {
+    "fracture": {
+      "raw_float32_bytes": 224107128,
+      "indexed_raw_bytes": 37923256,
+      "indexed_gzip_bytes": 20455542,
+      "BFM1": {
+        "samples": 144,
+        "uncompressed": 2575832,
+        "position_error": 1.525877425301303e-05,
+        "min_signed_triangle_area": 0.009887444126605784,
+        "break_clock_exact": true,
+        "gzip_bytes": 2021177
+      },
+      "compression_saved_fraction_vs_indexed_gzip": 0.9011917161618108,
+      "motion_SHA256": "e96f2247b18086af3e548cc5d8f2bb33bbb6014052ce20649896e30808c414fb",
+      "max_stress_difference": 0.07292274225521284
+    },
+    "control": {
+      "raw_float32_bytes": 209333376,
+      "indexed_raw_bytes": 34596656,
+      "indexed_gzip_bytes": 18067589,
+      "BFM1": {
+        "samples": 144,
+        "uncompressed": 2575832,
+        "position_error": 1.5258785060145996e-05,
+        "min_signed_triangle_area": 0.06984436444494073,
+        "break_clock_exact": true,
+        "gzip_bytes": 1939646
+      },
+      "compression_saved_fraction_vs_indexed_gzip": 0.8926450009461694,
+      "motion_SHA256": "33e079761169bb249e4bbb4f0e9d745da20acb7e0ef4e5bd9d07e8880e21affe",
+      "max_stress_difference": 0.04125713924471454
+    }
+  },
+  "webgl_pixel_comparison": [
+    {
+      "width": 1920,
+      "frame": 0,
+      "source": "indexed",
+      "iou": 0.9999919059012455,
+      "mae": 0.0004721557606780049,
+      "p99": 0.0,
+      "maximum": 33.0
+    },
+    {
+      "width": 1920,
+      "frame": 0,
+      "source": "param",
+      "iou": 0.999990287097218,
+      "mae": 0.000961037769701679,
+      "p99": 0.0,
+      "maximum": 59.0
+    },
+    {
+      "width": 1920,
+      "frame": 72,
+      "source": "indexed",
+      "iou": 0.999960418550084,
+      "mae": 0.06222256702063038,
+      "p99": 1.0,
+      "maximum": 125.0
+    },
+    {
+      "width": 1920,
+      "frame": 72,
+      "source": "param",
+      "iou": 0.9999920836222811,
+      "mae": 0.06632341252877604,
+      "p99": 1.0,
+      "maximum": 60.0
+    },
+    {
+      "width": 1920,
+      "frame": 143,
+      "source": "indexed",
+      "iou": 0.9999165536664233,
+      "mae": 0.07532261903806704,
+      "p99": 1.0,
+      "maximum": 123.0
+    },
+    {
+      "width": 1920,
+      "frame": 143,
+      "source": "param",
+      "iou": 0.999979137981391,
+      "mae": 0.07500109659328585,
+      "p99": 1.0,
+      "maximum": 77.0
+    },
+    {
+      "width": 1080,
+      "frame": 0,
+      "source": "indexed",
+      "iou": 0.9999930278509466,
+      "mae": 0.0011201919479115392,
+      "p99": 0.0,
+      "maximum": 33.0
+    },
+    {
+      "width": 1080,
+      "frame": 0,
+      "source": "param",
+      "iou": 0.9999958167222346,
+      "mae": 0.0012233763420768486,
+      "p99": 0.0,
+      "maximum": 33.0
+    },
+    {
+      "width": 1080,
+      "frame": 72,
+      "source": "indexed",
+      "iou": 0.9999618687577113,
+      "mae": 0.042064207564693736,
+      "p99": 1.0,
+      "maximum": 125.0
+    },
+    {
+      "width": 1080,
+      "frame": 72,
+      "source": "param",
+      "iou": 0.9999918289861269,
+      "mae": 0.044616459417978684,
+      "p99": 1.0,
+      "maximum": 33.0
+    },
+    {
+      "width": 1080,
+      "frame": 143,
+      "source": "indexed",
+      "iou": 0.9999091375918433,
+      "mae": 0.05522461141406229,
+      "p99": 1.0,
+      "maximum": 125.0
+    },
+    {
+      "width": 1080,
+      "frame": 143,
+      "source": "param",
+      "iou": 0.9999738417037587,
+      "mae": 0.05049652576523342,
+      "p99": 1.0,
+      "maximum": 47.0
+    }
+  ],
+  "webgl_warm_matched_benchmark": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "source": "indexed",
+      "n": 9,
+      "median_total_ms": 48,
+      "median_reconstruction_ms": 0,
+      "total_ms_trials": [
+        224.30000000004657,
+        47.800000000046566,
+        48,
+        51.5999999998603,
+        46.800000000046566,
+        45.5,
+        48.10000000009313,
+        48,
+        53.800000000046566
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "source": "param",
+      "n": 9,
+      "median_total_ms": 62.5,
+      "median_reconstruction_ms": 6,
+      "total_ms_trials": [
+        145.30000000004657,
+        62.5,
+        63.10000000009313,
+        54.199999999953434,
+        58.0999999998603,
+        52.300000000046566,
+        62.5,
+        58.5999999998603,
+        67
+      ]
+    },
+    {
+      "width": 1080,
+      "height": 1920,
+      "source": "indexed",
+      "n": 9,
+      "median_total_ms": 53.799999999813735,
+      "median_reconstruction_ms": 0,
+      "total_ms_trials": [
+        182.5,
+        51.9000000001397,
+        51.699999999953434,
+        51.700000000186265,
+        55.39999999990687,
+        53.799999999813735,
+        56.10000000009313,
+        48,
+        57.0999999998603
+      ]
+    },
+    {
+      "width": 1080,
+      "height": 1920,
+      "source": "param",
+      "n": 9,
+      "median_total_ms": 64.19999999995343,
+      "median_reconstruction_ms": 3.8999999999068677,
+      "total_ms_trials": [
+        163.69999999995343,
+        64.30000000004657,
+        79.79999999981374,
+        53.89999999990687,
+        102.9000000001397,
+        64.0999999998603,
+        64.19999999995343,
+        59.199999999953434,
+        60.89999999990687
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "source": "indexed",
+      "n": 9,
+      "median_total_ms": 18.899999999906868,
+      "median_reconstruction_ms": 0,
+      "total_ms_trials": [
+        53.9000000001397,
+        18.600000000093132,
+        18.899999999906868,
+        16.4000000001397,
+        19.0999999998603,
+        17,
+        19.300000000046566,
+        17.0999999998603,
+        20.899999999906868
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "source": "param",
+      "n": 9,
+      "median_total_ms": 21.700000000186265,
+      "median_reconstruction_ms": 2.3999999999068677,
+      "total_ms_trials": [
+        55.700000000186265,
+        24.4000000001397,
+        23.4000000001397,
+        19.600000000093132,
+        21.700000000186265,
+        19.600000000093132,
+        28.800000000046566,
+        19.299999999813735,
+        21.5
+      ]
+    }
+  ],
+  "webgl_all_native_samples": {
+    "count": 288,
+    "maxReconstruction": 48.5,
+    "maxUpload": 672532
+  },
+  "native_capture": {
+    "frames": 288,
+    "error_count": 0,
+    "max_triangles_per_draw": 20790,
+    "max_upload_bytes": 672532
+  },
+  "archive_interactive": {
+    "pause": true,
+    "seek": true,
+    "control": true,
+    "optical": true,
+    "reset": true,
+    "requests": [
+      "http://127.0.0.1:8612/browser.html",
+      "http://127.0.0.1:8612/viewer.js",
+      "http://127.0.0.1:8612/motion.js",
+      "http://127.0.0.1:8612/spectrum.rgba",
+      "http://127.0.0.1:8612/fracture/meta.json",
+      "http://127.0.0.1:8612/control/meta.json",
+      "http://127.0.0.1:8612/fracture.motion.gz",
+      "http://127.0.0.1:8612/control.motion.gz"
+    ],
+    "errors": []
+  },
+  "video_decode": {
+    "H": {
+      "native_unique": 144,
+      "decoded_unique": 144,
+      "decoded_sample_errors": [
+        {
+          "frame": 0,
+          "mae": 1.349093364197531,
+          "p99": 4.0
+        },
+        {
+          "frame": 24,
+          "mae": 1.6555417309670781,
+          "p99": 5.0
+        },
+        {
+          "frame": 48,
+          "mae": 1.8314343814300411,
+          "p99": 10.0
+        },
+        {
+          "frame": 72,
+          "mae": 1.9363948366769548,
+          "p99": 12.0
+        },
+        {
+          "frame": 96,
+          "mae": 2.0051244212962964,
+          "p99": 13.0
+        },
+        {
+          "frame": 120,
+          "mae": 1.991331500771605,
+          "p99": 13.0
+        },
+        {
+          "frame": 143,
+          "mae": 2.0041939943415636,
+          "p99": 13.0
+        }
+      ],
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "duration": "6.000000",
+            "nb_frames": "144"
+          }
+        ]
+      },
+      "file_sha256": "95d721d62379f10deb2cf0ee4a835348a84ec6d468c8aea1a749e30b736d4ed8"
+    },
+    "V": {
+      "native_unique": 144,
+      "decoded_unique": 144,
+      "decoded_sample_errors": [
+        {
+          "frame": 0,
+          "mae": 1.4149213927469135,
+          "p99": 5.0
+        },
+        {
+          "frame": 24,
+          "mae": 1.6404615162037037,
+          "p99": 6.0
+        },
+        {
+          "frame": 48,
+          "mae": 1.793722672325103,
+          "p99": 9.0
+        },
+        {
+          "frame": 72,
+          "mae": 1.8601736111111111,
+          "p99": 10.0
+        },
+        {
+          "frame": 96,
+          "mae": 1.9162501607510287,
+          "p99": 11.0
+        },
+        {
+          "frame": 120,
+          "mae": 1.896953928755144,
+          "p99": 11.0
+        },
+        {
+          "frame": 143,
+          "mae": 1.8996105002572017,
+          "p99": 11.0
+        }
+      ],
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1080,
+            "height": 1920,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "24/1",
+            "duration": "6.000000",
+            "nb_frames": "144"
+          }
+        ]
+      },
+      "file_sha256": "474df91d8eb3610b341d40b1ee18e2930726d37b85e7ccc8a74b603418cbef4b"
+    }
+  },
+  "negative_findings": {
+    "fixed_diagonal_folded_subtriangles_at_dt08": 253,
+    "adaptive_diagonal_dt04_rejected_samples_of_96": 6,
+    "macro_cycles": "noisy 64 spp; not delivered",
+    "clamped_grip": "boundary damage and altered trajectory",
+    "continuum_and_time_path_convergence": false
+  },
+  "lab_archive": {
+    "bytes": 3956317,
+    "sha256": "6e549eb6714b6fce5f4c2fb3692a4d082823561e04fbdc8d47762aca29e0924b",
+    "test": "extracted archive, local browser, both model files, no snapshot requests"
+  }
+}

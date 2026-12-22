@@ -1,0 +1,11 @@
+__pycache__/
+output/
+results/
+*.npz
+*.bin
+*.gz
+*.rgba
+*.mp4
+*.blend
+*.png
+*.jpg
