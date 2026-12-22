@@ -1,0 +1,13 @@
+{
+  "bytes": 891096,
+  "triangles": 37120,
+  "accessor_vertices": 18532,
+  "imported_vertices": 18532,
+  "imported_triangles": 37120,
+  "vertex_color_present": true,
+  "color_attributes": [
+    "Color"
+  ],
+  "max_world_bounds_error": 0.0,
+  "note": "Actual Blender 4.3.2 import; no Khronos validator, no consumer integration."
+}

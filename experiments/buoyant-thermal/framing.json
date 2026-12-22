@@ -1,0 +1,26 @@
+{
+  "vortices": {
+    "common_fixed_crop": [
+      36,
+      97,
+      518,
+      579
+    ]
+  },
+  "schlieren": {
+    "common_fixed_crop": [
+      41,
+      54,
+      566,
+      579
+    ]
+  },
+  "viscosity": {
+    "common_fixed_crop": [
+      41,
+      54,
+      566,
+      579
+    ]
+  }
+}

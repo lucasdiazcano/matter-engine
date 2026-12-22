@@ -1,0 +1,67 @@
+[
+  {
+    "n": 48,
+    "sigma": 0.42,
+    "step": 0.022,
+    "column_mae": 0.002531451183631358,
+    "grad_projected_mae": 0.015659515593496823,
+    "grad_screen_mae": 0.007192327848214984,
+    "grad_projected_rmse": 0.02472737589357598,
+    "grad_screen_rmse": 0.011735345519110547,
+    "projected_residual_second_diff_rms": 3.306701676500433e-05,
+    "screen_residual_second_diff_rms": 2.6163711846692015e-05,
+    "gradient_sign_agreement": 1.0
+  },
+  {
+    "n": 96,
+    "sigma": 0.42,
+    "step": 0.022,
+    "column_mae": 0.0006360512167234612,
+    "grad_projected_mae": 0.004001270667396711,
+    "grad_screen_mae": 0.00197748406311389,
+    "grad_projected_rmse": 0.0063323194151307365,
+    "grad_screen_rmse": 0.0032340622274485407,
+    "projected_residual_second_diff_rms": 7.159564768588461e-06,
+    "screen_residual_second_diff_rms": 6.912960791420168e-06,
+    "gradient_sign_agreement": 1.0
+  },
+  {
+    "n": 96,
+    "sigma": 0.42,
+    "step": 0.011,
+    "column_mae": 0.0006360553911181284,
+    "grad_projected_mae": 0.004001382609232864,
+    "grad_screen_mae": 0.001976934420192276,
+    "grad_projected_rmse": 0.006332348755011359,
+    "grad_screen_rmse": 0.003233908520009205,
+    "projected_residual_second_diff_rms": 7.119613757533919e-06,
+    "screen_residual_second_diff_rms": 7.079841850166329e-06,
+    "gradient_sign_agreement": 1.0
+  },
+  {
+    "n": 48,
+    "sigma": 0.18,
+    "step": 0.022,
+    "column_mae": 0.005737076724021189,
+    "grad_projected_mae": 0.07523175216597239,
+    "grad_screen_mae": 0.037328228615035826,
+    "grad_projected_rmse": 0.11776481890949221,
+    "grad_screen_rmse": 0.06014905828665943,
+    "projected_residual_second_diff_rms": 0.0002848943323953447,
+    "screen_residual_second_diff_rms": 0.00017982771134189882,
+    "gradient_sign_agreement": 1.0
+  },
+  {
+    "n": 96,
+    "sigma": 0.18,
+    "step": 0.022,
+    "column_mae": 0.0014733241278206367,
+    "grad_projected_mae": 0.021087410866252616,
+    "grad_screen_mae": 0.010609530150425336,
+    "grad_projected_rmse": 0.03327563100030463,
+    "grad_screen_rmse": 0.017315282330823724,
+    "projected_residual_second_diff_rms": 8.535206465818222e-05,
+    "screen_residual_second_diff_rms": 4.2670809784373525e-05,
+    "gradient_sign_agreement": 1.0
+  }
+]

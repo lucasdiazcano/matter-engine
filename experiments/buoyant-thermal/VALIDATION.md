@@ -1,0 +1,7 @@
+# Evidence
+- Nine unit tests passed (MC, positivity/mass, zero force, mean mode, projected divergence, early half step, exact Taylor-Green Q, signed gradient).
+- Actual 96³ fixed-seed viscosity pair, 72³ and 112³ sensitivity, 96³ half step, zero force, 112³ alternate seed profile. Trial single sphere and rejected optics retained in evidence archive. No simulated results.
+- Gaussian optical fixture: known line integral and derivative compared to actual output, D2 vs D4 vs screen derivative; different outcomes at coarse/fine resolution preserved. Final band changes leave column/gradient metrics identical; final lean render script first-state volume/schlieren/knife pixels exact.
+- VTK mesh topology/level checks across 61 states; 9 near-degenerate tris in seven intermediate states, explicitly not considered certified for animation consumption. Final GLB 891,096 bytes, 18,532 verts / 37,120 tris; actual Blender reimport with vertex color and exact world bounds. No validator/GPU claim.
+- Six videos, 85 decoded frames each at exact 24fps, 61 native + 24 held. Real motion measured on panel content; first-panel every native transition changed, Q onset expected blank prior to threshold. Visual inspection of decoded contact sheets, H/V framing. No audio or human full-speed review claim.
+- Visual rejection remains: even spectral final cloud too smooth compared with the approved portfolio reference. New physical mechanism and diagnostic only.
