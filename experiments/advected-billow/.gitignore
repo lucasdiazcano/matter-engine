@@ -1,0 +1,10 @@
+density.rg8
+meta.json
+*.png
+*.mp4
+*.log
+*-metrics.json
+*-mass.json
+*-stats.json
+frames/
+__pycache__/
