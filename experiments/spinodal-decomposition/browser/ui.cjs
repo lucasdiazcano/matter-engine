@@ -1,0 +1,12 @@
+const { chromium }=require('playwright');
+const spart=require('@sparticuz/chromium').default;
+(async()=>{const browser=await chromium.launch({executablePath:await spart.executablePath(),args:[...spart.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1100,height:850},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('http://127.0.0.1:8794/web/');await page.waitForFunction(()=>window.ready);const assert=(v,m)=>{if(!v)throw Error(m)};
+let a=await page.evaluate(()=>lab.inspect());assert(a.frame===0&&!a.playing,'initial pause');
+await page.locator('#frame').fill('40');await page.waitForFunction(()=>lab.inspect().frame===40);
+await page.locator('#case').selectOption('minority');await page.waitForFunction(()=>lab.inspect().kind==='minority');
+await page.locator('#play').click();await page.waitForFunction(()=>lab.inspect().frame>40);await page.locator('#play').click();
+let paused=await page.evaluate(()=>lab.inspect());await page.waitForTimeout(550);let b=await page.evaluate(()=>lab.inspect());assert(paused.frame===b.frame&&!b.playing,'pause failed');
+const box=await page.locator('canvas').boundingBox();await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);await page.mouse.down();await page.mouse.move(box.x+box.width*.5+75,box.y+box.height*.5+30);await page.mouse.up();let moved=await page.evaluate(()=>lab.inspect());assert(Math.abs(moved.az-b.az)>.2,'orbit failed');await page.locator('#reset').click();let reset=await page.evaluate(()=>lab.inspect());assert(Math.abs(reset.az-.73)<1e-9,'reset failed');
+await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);let mobile=await page.evaluate(()=>({width:document.documentElement.scrollWidth,client:innerWidth,meta:lab.inspect()}));assert(mobile.width<=mobile.client,'mobile overflow');
+assert(!errors.length&&mobile.meta.glError===0,'render errors');
+console.log(JSON.stringify({initial:a,paused,b,moved,reset,mobile,errors},null,2));await browser.close()})().catch(e=>{console.error(e);process.exit(1)});

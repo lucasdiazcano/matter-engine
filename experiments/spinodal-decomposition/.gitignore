@@ -1,0 +1,5 @@
+/output/
+/browser/node_modules/
+/browser/*.log
+/web/vendor/
+__pycache__/
