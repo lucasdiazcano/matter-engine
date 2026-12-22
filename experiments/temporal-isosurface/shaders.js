@@ -11,13 +11,13 @@ ivec3 fromIndex(uint i){uint n=uint(uN);return ivec3(int(i%n),int((i/n)%n),int(i
 export const shade = `
 const float PI=3.141592653589793;
 uniform vec3 uCamera;
-uniform highp sampler3D uRecovery;
+uniform highp sampler3D uRecoveryA,uRecoveryB;
 uniform int uRecoveryN;
 uniform float uRecoveryAlpha;
 uniform int uStyle;
 float recoveryAt(vec3 p){
  vec3 uv=((p*.5+.5)*float(uRecoveryN-1)+.5)/float(uRecoveryN);
- vec2 a=texture(uRecovery,uv).rg;return mix(a.x,a.y,uRecoveryAlpha);
+ return mix(texture(uRecoveryA,uv).r,texture(uRecoveryB,uv).r,uRecoveryAlpha);
 }
 float ggx(vec3 N,vec3 V,vec3 L,float rough){
  vec3 H=normalize(L+V);

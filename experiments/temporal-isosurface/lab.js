@@ -1,3 +1,4 @@
+import {EndpointCache,serialQueue} from './endpoint-cache.js';
 import {tetVertex,edgeVertex,surfaceFragment,rayVertex,rayFrag} from './shaders.js';
 const canvas=document.querySelector('#view');
 const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false});
@@ -22,48 +23,94 @@ function program(vs,fs,tf=false){
  const v=compile(gl.VERTEX_SHADER,vs),f=compile(gl.FRAGMENT_SHADER,fs),p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);if(tf)gl.transformFeedbackVaryings(p,['vWitness'],gl.INTERLEAVED_ATTRIBS);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.deleteShader(v);gl.deleteShader(f);return p;
 }
 const programs={tet:program(tetVertex,surfaceFragment,true),edge:program(edgeVertex,surfaceFragment,true),ray:program(rayVertex,rayFrag)};programs.flying=programs.edge;programs.flyingHD=programs.edge;
-let recoveryTexture=gl.createTexture(),tx=[gl.createTexture(),gl.createTexture()],pairBuffer=gl.createBuffer(),edgeBuffer=gl.createBuffer(),indexBuffer=gl.createBuffer(),vaoTet=gl.createVertexArray(),vaoEdge=gl.createVertexArray(),vaoRay=gl.createVertexArray(),state=null,edge=null,loadedKey='';
+let pairBuffer=gl.createBuffer(),edgeBuffer=gl.createBuffer(),indexBuffer=gl.createBuffer(),vaoTet=gl.createVertexArray(),vaoEdge=gl.createVertexArray(),vaoRay=gl.createVertexArray(),state=null,edge=null,loadedKey='';
 gl.bindVertexArray(vaoTet);gl.bindBuffer(gl.ARRAY_BUFFER,pairBuffer);gl.enableVertexAttribArray(0);gl.vertexAttribIPointer(0,1,gl.UNSIGNED_INT,4,0);gl.vertexAttribDivisor(0,1);
 gl.bindVertexArray(vaoEdge);gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuffer);gl.enableVertexAttribArray(0);gl.vertexAttribIPointer(0,1,gl.UNSIGNED_INT,4,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
 gl.bindVertexArray(null);
 const metadata=new Map();
 const root='/data';
-const arr=async(path)=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.arrayBuffer();};
+const arr=async(path,signal)=>{const r=await fetch(path,{signal});if(!r.ok)throw Error(path);return r.arrayBuffer();};
 const meta=async(name)=>{if(!metadata.has(name)){const r=await fetch(root+'/'+name+'/meta.json');if(!r.ok)throw Error(name);metadata.set(name,await r.json());}return metadata.get(name);};
 const pad=n=>String(n).padStart(3,'0');
-async function load(name,pair,needTets=true){
- const key=name+':'+pair+':'+(needTets?'tet':'field');if(key===loadedKey)return state;
- const m=await meta(name),n=m.n;if(pair<0||pair>=m.pairs.length)throw Error('pair out of bounds');
- const [a,b,c,va,vb]=await Promise.all([arr(`${root}/${name}/state-${pad(pair)}.f16`),arr(`${root}/${name}/state-${pad(pair+1)}.f16`),(needTets?arr(`${root}/${name}/pair-${pad(pair)}.u32`):Promise.resolve(new ArrayBuffer(0))),arr(`${root}/${name}/recovery-${pad(pair)}.f16`),arr(`${root}/${name}/recovery-${pad(pair+1)}.f16`)]);
- if(a.byteLength!==n**3*8||b.byteLength!==a.byteLength||(needTets&&c.byteLength!==m.pairs[pair].bytes))throw Error('bad data');
- const t=performance.now();
- for(const [j,data] of [a,b].entries()){
-   gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_3D,tx[j]);
-   gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,ext?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,ext?gl.LINEAR:gl.NEAREST);
-   gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE);
-   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA16F,n,n,n,0,gl.RGBA,gl.HALF_FLOAT,new Uint16Array(data));
+const textures=[null,null];
+let tetKey='',disposed=false;
+function bindTexture(unit,texture){
+ gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_3D,texture);
+}
+function uploadTexture(texture,n,internal,format,data){
+ bindTexture(0,texture);
+ gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,ext?gl.LINEAR:gl.NEAREST);
+ gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,ext?gl.LINEAR:gl.NEAREST);
+ gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE);
+ gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ gl.texImage3D(gl.TEXTURE_3D,0,internal,n,n,n,0,format,gl.HALF_FLOAT,new Uint16Array(data));
+}
+const endpoints=new EndpointCache({
+ fetchEndpoint:async({name,index},signal)=>{
+   const [field,recovery]=await Promise.all([
+    arr(`${root}/${name}/state-${pad(index)}.f16`,signal),
+    arr(`${root}/${name}/recovery-${pad(index)}.f16`,signal)]);
+   return {field,recovery};
+ },
+ upload:(slot,{n},data)=>{
+   const r=textures[slot]??(textures[slot]={field:gl.createTexture(),recovery:gl.createTexture()});
+   uploadTexture(r.field,n,gl.RGBA16F,gl.RGBA,data.field);
+   uploadTexture(r.recovery,n,gl.R16F,gl.RED,data.recovery);
+   const err=gl.getError();if(err!==gl.NO_ERROR)throw Error('endpoint upload '+err);
+   return r;
+ },
+ release:slot=>{
+   const r=textures[slot];if(r){gl.deleteTexture(r.field);gl.deleteTexture(r.recovery);textures[slot]=null;}
  }
- const recovered=new Uint16Array(n**3*2),ra=new Uint16Array(va),rb=new Uint16Array(vb);
- if(ra.length!==n**3||rb.length!==ra.length)throw Error('bad recovery');
- for(let i=0;i<ra.length;i++){recovered[2*i]=ra[i];recovered[2*i+1]=rb[i];}
- gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_3D,recoveryTexture);
- gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,ext?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,ext?gl.LINEAR:gl.NEAREST);
- gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE);
- gl.texImage3D(gl.TEXTURE_3D,0,gl.RG16F,n,n,n,0,gl.RG,gl.HALF_FLOAT,recovered);
- if(needTets){gl.bindBuffer(gl.ARRAY_BUFFER,pairBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Uint32Array(c),gl.STATIC_DRAW);}gl.finish();
- const upload=performance.now()-t;
- state={name,pair,n,count:m.pairs[pair].candidates,upload,bytes:a.byteLength+b.byteLength+c.byteLength+va.byteLength+vb.byteLength};loadedKey=key;
- const err=gl.getError();if(err!==gl.NO_ERROR)throw Error('upload GL error '+err);return state;
+});
+function dispose(){
+ if(disposed)return;disposed=true;endpoints.dispose();
+ for(const buffer of [pairBuffer,edgeBuffer,indexBuffer])gl.deleteBuffer(buffer);
+ for(const vao of [vaoTet,vaoEdge,vaoRay])gl.deleteVertexArray(vao);
+ for(const p of new Set(Object.values(programs)))gl.deleteProgram(p);
+ state=null;edge=null;loadedKey='';tetKey='';
+}
+canvas.addEventListener('webglcontextlost',dispose,{once:true});
+window.addEventListener('pagehide',dispose,{once:true});
+async function load(name,pair,needTets=true){
+ if(disposed)throw Error('lab disposed');
+ const key=name+':'+pair+':'+(needTets?'tet':'field');
+ if(key===loadedKey)return {...state,bytes:0,uploadedBytes:0,hits:2,misses:0,upload:0,upload_ms:0};
+ const m=await meta(name),n=m.n;
+ if(!Number.isSafeInteger(pair)||pair<0||pair>=m.pairs.length)throw Error('pair out of bounds');
+ const needPair=needTets&&tetKey!==name+':'+pair;
+ const c=needPair?await arr(`${root}/${name}/pair-${pad(pair)}.u32`,endpoints.controller.signal):null;
+ if(c&&c.byteLength!==m.pairs[pair].bytes)throw Error('bad topology');
+ // No texture bindings from the previous state are valid after a replacement
+ // begins; on any failure force a fresh transaction on the next request.
+ loadedKey='';
+ const next=await endpoints.prepare(name,n,pair);
+ if(disposed)throw Error('lab disposed');
+ for(const [j,slot] of next.slots.entries()){
+   bindTexture(j,slot.resource.field);bindTexture(j+2,slot.resource.recovery);
+ }
+ const uploadStart=performance.now();
+ if(c){gl.bindBuffer(gl.ARRAY_BUFFER,pairBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Uint32Array(c),gl.STATIC_DRAW);tetKey=name+':'+pair;}
+ gl.finish();
+ const upload=next.upload_ms+performance.now()-uploadStart;
+ const err=gl.getError();if(err!==gl.NO_ERROR){endpoints.reset();tetKey='';throw Error('upload GL error '+err);}
+ state={name,pair,n,count:m.pairs[pair].candidates,upload,upload_ms:next.upload_ms,
+   bytes:next.bytes+(c?.byteLength??0),uploadedBytes:next.uploadedBytes,hits:next.hits,misses:next.misses};
+ loadedKey=key;return state;
 }
 async function loadEdges(name,pair,alpha,sample,mode='edge'){
  const key=mode+':'+name+':'+pair+':'+alpha+':'+sample;if(edge?.key===key)return edge;
+ if(disposed)throw Error('lab disposed');
  const [e,i]=await Promise.all([arr(`${root}/${name}/${mode==='flyingHD'?'hedge':mode==='flying'?'fedge':'edge'}-${pad(sample)}.u32`),arr(`${root}/${name}/${mode==='flyingHD'?'hindex':mode==='flying'?'findex':'index'}-${pad(sample)}.u32`)]);
+ if(disposed)throw Error('lab disposed');
  const t=performance.now();gl.bindVertexArray(vaoEdge);gl.bindBuffer(gl.ARRAY_BUFFER,edgeBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Uint32Array(e),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(i),gl.STATIC_DRAW);gl.bindVertexArray(null);gl.finish();
  edge={key,count:i.byteLength/4,vertices:e.byteLength/4,bytes:e.byteLength+i.byteLength,upload:performance.now()-t};return edge;
 }
 function uniforms(p,c,a,windowing,steps,normalMode=1,style=0){
  const loc=n=>gl.getUniformLocation(p,n);
- gl.uniform1i(loc('uA'),0);gl.uniform1i(loc('uB'),1);gl.uniform1i(loc('uRecovery'),2);gl.uniform1i(loc('uRecoveryN'),state.n);gl.uniform1f(loc('uRecoveryAlpha'),a);
+ gl.uniform1i(loc('uA'),0);gl.uniform1i(loc('uB'),1);gl.uniform1i(loc('uRecoveryA'),2);gl.uniform1i(loc('uRecoveryB'),3);gl.uniform1i(loc('uRecoveryN'),state.n);gl.uniform1f(loc('uRecoveryAlpha'),a);
  gl.uniform1i(loc('uN'),state.n);gl.uniform1f(loc('uAlpha'),a);gl.uniform1f(loc('uIso'),.5);
  gl.uniform3fv(loc('uCamera'),c.eye);gl.uniformMatrix4fv(loc('uVP'),false,c.mat);
  gl.uniform3fv(loc('uRight'),c.r);gl.uniform3fv(loc('uUp'),c.u);gl.uniform3fv(loc('uForward'),c.f);
@@ -121,7 +168,7 @@ async function witnessEdges(name,pair,alpha,sample,mode='edge'){
 }
 async function streamFrame(opt){
  const {name='barkley96',pair=0,alpha=.5,mode='flyingHD',sample=0,w=960,h=540,steps=48}=opt;
- const start=performance.now();const previous=loadedKey;await load(name,pair,mode==='tet');
+ const start=performance.now();const previous=loadedKey;const delta=await load(name,pair,mode==='tet');
  const changed=previous!==loadedKey;
  if(mode!=='ray'&&mode!=='tet')await loadEdges(name,pair,alpha,sample,mode);
  const ready=performance.now();
@@ -129,6 +176,20 @@ async function streamFrame(opt){
  const c=camera(w,h);draw(mode,c,alpha,true,steps,1,0);
  const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
  const end=performance.now(),err=gl.getError();if(err!==gl.NO_ERROR)throw Error('stream GL '+err);
- return {mode,pair,alpha,sample,changed,load_ms:ready-start,draw_sync_ms:end-ready,total_ms:end-start,field_bytes:changed?state.bytes:0,topology_bytes:mode==='flyingHD'?edge.bytes:0};
+ return {mode,pair,alpha,sample,changed,load_ms:ready-start,draw_sync_ms:end-ready,total_ms:end-start,field_bytes:delta.bytes,field_upload_bytes:delta.uploadedBytes,field_upload_ms:delta.upload_ms,endpoint_hits:delta.hits,topology_bytes:mode==='flyingHD'?edge.bytes:0};
 }
-window.lab={render,witness,witnessEdges,streamFrame,load,glInfo:()=>({version:gl.getParameter(gl.VERSION),renderer:gl.getParameter(gl.RENDERER),unmaskedRenderer:(()=>{const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):null})(),floatLinear:!!ext})};
+async function playbackFrame(opt){
+ const {name='barkley96',pair=0,alpha=.5,sample=0,w=960,h=540,style=1}=opt;
+ const start=performance.now();
+ await load(name,pair,false);await loadEdges(name,pair,alpha,sample,'flyingHD');
+ const ready=performance.now();
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ gl.viewport(0,0,w,h);
+ const frame=await new Promise(resolve=>requestAnimationFrame(timestamp=>{
+   draw('flyingHD',camera(w,h),alpha,true,48,1,style);resolve(timestamp);
+ }));
+ const err=gl.getError();if(err!==gl.NO_ERROR)throw Error('playback GL '+err);
+ return {frame,ready_ms:ready-start,submission_ms:performance.now()-start};
+}
+const enqueue=serialQueue();
+window.lab={render:enqueue(render),witness:enqueue(witness),witnessEdges:enqueue(witnessEdges),streamFrame:enqueue(streamFrame),load:enqueue(load),dispose,playbackFrame:enqueue(playbackFrame),glInfo:()=>({version:gl.getParameter(gl.VERSION),renderer:gl.getParameter(gl.RENDERER),unmaskedRenderer:(()=>{const e=gl.getExtension('WEBGL_debug_renderer_info');return e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):null})(),floatLinear:!!ext})};

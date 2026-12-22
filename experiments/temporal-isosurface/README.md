@@ -133,3 +133,11 @@ and refuses a nonempty output directory. Expect roughly 2 GiB scratch
 for data, native H/V frames and proof; generated arrays are not
 committed. Observed timings will vary. Do not claim GPU performance
 from SwiftShader, and do not deploy to the portfolio from this script.
+
+## Shared-endpoint transport follow-up
+
+See [CACHE_VALIDATION.md](CACHE_VALIDATION.md) for the two-slot cache,
+bit-exact image and geometry comparisons, resource timings and remaining
+integration gate. Run `reproduce-cache.sh NEW_OUTPUT_DIR` for the isolated
+A/B. It uses the identical prior solver and baseline revision, without
+changing either consumer. Prior VALIDATION.md retains its historical results.

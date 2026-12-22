@@ -18,9 +18,10 @@ else
   source="$root/snapshots"
   "$root/barkley" 96 96 1 12 .003 61 broken "$source" >"$root/proof/solver.log"
 fi
-cp "$src/index.html" "$src/lab.js" "$src/shaders.js" "$root/lab/"
+cp "$src/index.html" "$src/lab.js" "$src/shaders.js" "$src/endpoint-cache.js" "$root/lab/"
 ln -s "$root/data" "$root/lab/data"
 "$py" -m unittest discover -s "$src" -p test_topology.py -v
+node --test "$src/test_endpoint_cache.mjs"
 "$py" "$src/pack.py" "$source" "$root/data"
 "$py" "$src/topology.py" "$root/data" --frames 48
 "$py" "$src/flying.py" "$root/data"
