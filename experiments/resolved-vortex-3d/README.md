@@ -63,3 +63,16 @@ Not a reason to merge or publish. Direction: use this reference for a
 GPU-oriented solver with better resolved advected detail, and compare with
 the existing prescribed high-frequency cloud field at the same camera/light.
 No target GPU results; no consumer or main changes; $0.
+
+## Refinement follow-up
+`python refined_dye_run.py 64` uses the same analytic initial data and
+coefficients, dt=.02 rather than .04, and 64³ cells. At t=4.8, MC variance
+.00075037 vs donor .00038591 (1.94×); MC retains 15.8% more variance than
+48³. Discrete divergence <2.89e-15; per-pigment mean drift <8.7e-19,
+nonnegative. Runtime 50.16 s vs 11.28 s (concurrent rendering activity
+means this is a rough wall-clock observation, not an isolated timing).
+`python dye64_matched_render.py` matches the physical extent of the
+display-edge taper and light taps across grid sizes. The same-view end
+stills remain visibly soft, with only modest improvement. This is evidence
+against blindly increasing grid size for the website. Preserve 48³ as the
+cheap benchmark and investigate finer advected material detail instead.
