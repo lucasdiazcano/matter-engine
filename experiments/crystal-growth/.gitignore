@@ -1,0 +1,11 @@
+*.npy
+*.rg16f
+*.png
+*.mp4
+*.json
+*.log
+frames-*/
+v1/
+atlas-v1.py
+node_modules/
+__pycache__/
