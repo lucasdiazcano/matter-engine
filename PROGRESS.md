@@ -52,3 +52,55 @@ and prescribes a periodic zero-divergence initial swirl. It uses the
 same projection and optics as the blob preset in the selector. This
 is an authored initial condition, not a boundary-condition model of a
 real nozzle or a claim about natural plume calibration.
+
+## 2026-12-22 — conservative RGB transport and calibrated source
+
+The pressure projection operates on oriented positive-face velocities.
+For passive scalar q, use the same velocity with a periodic finite-volume
+flux F(i,+a) = u(i,+a) q_upwind - D (q(j)-q(i))/dx, including limited
+piecewise-linear face states (monotonized central slope). A paired flux
+leaves i and enters j, independent of velocity divergence. SSPRK2 composes
+two Euler stages. The CFL condition is derived from the upper bound
+q_face <= 2 q_donor for nonnegative cell averages; require
+h (2 n max(sum outgoing face velocities) + 6 D n²) <= 0.9.
+This is a sufficient positivity bound, not a claimed optimal stability
+condition. The alpha channel is recomputed as R+G+B. No normalization
+or clipping compensates a leaking scalar.
+
+Reference: Shu and Osher, JCP 77 (1988), DOI
+10.1016/0021-9991(88)90177-5 (TVD Runge–Kutta);
+LeVeque, Finite Volume Methods for Hyperbolic Problems, 2002,
+https://www.clawpack.org/fvmhp_materials/ (limited finite-volume methods).
+
+A normalized periodic Gaussian source deposits a defined integral per
+simulation second, independent of grid resolution. Lab study "Continuous
+ink sources" emits 0.004 per pigment per second for two seconds. This is a
+prescribed scalar source in a periodic box; it does not solve a nozzle or
+physically calibrate water viscosity, dimensions, or injection momentum.
+
+Same initial curled streams, 72 steps at 30 simulation Hz, no further
+source: median CPU whole-step loop time (3 trials), per-pigment maximum
+absolute relative mass drift, and retained peak concentration ratios:
+
+| grid | scheme | median ms / 72 | max mass drift | RGB peak ratios |
+|---|---|---:|---:|---|
+| 20³ | original | 2178 | 14.48% | .226/.169/.360 |
+| 20³ | conservative | 1200 | 3.42e-8 | .396/.325/.509 |
+| 28³ | original | 6053 | 13.90% | .286/.192/.432 |
+| 28³ | conservative | 3504 | 1.72e-8 | .517/.399/.642 |
+
+This is a Linux Node CPU witness, not an end-to-end FPS claim. The 20³
+solver-owned typed arrays grew from 672,160 to 1,376,160 bytes.
+The public constructor still defaults to the previous scheme for backward
+compatibility; the lab starts on conservative, with a resettable A/B control.
+12 unit tests, 2 Chromium software WebGL tests, and production build passed.
+37 browser frames per candidate at every second simulation tick (0–72),
+same camera/optics and simulation time, show improved hue separation but
+still a soft, small volume. Do not claim real-fluid cinematic appearance.
+The continuous source ends at aggregate mass 0.0160 in the lab. The
+higher-resolution/rendering research stays separate.
+A separate periodic sinusoid translated by uniform velocity with zero
+physical diffusion compares the squared error against the exact shifted
+wave: conservative transport passed the criterion error < 35% of the
+linear semi-Lagrangian backtrace. Positive-field, multiple wraps, source
+integral and projected-flow tests also pass.

@@ -1,16 +1,17 @@
 import {sample, seededRandom} from '../../math/src/index';
 import {PeriodicPressure} from './pressure';
+import {PigmentTransport} from './pigment';
 export interface InkParameters { viscosity:number; diffusion:number; buoyancy:number; vorticity:number }
 /** CPU periodic-cube research solver. Density is RGBA: three pigments and their sum. */
 export class InkSimulation {
   readonly size:number; readonly density:Float32Array; readonly velocity:Float32Array;
   readonly pressure:Float32Array; readonly divergence:Float32Array;
   parameters:InkParameters={viscosity:0.0001,diffusion:0.00002,buoyancy:0.12,vorticity:0.15};
-  private scratch:Float32Array; private pressureSolver:PeriodicPressure; private sweeps=0; private time=0;
+  private scratch:Float32Array; private pigmentTransport?:PigmentTransport; private pigmentMode:'legacy'|'conservative'; private pressureSolver:PeriodicPressure; private sweeps=0; private time=0;
   private before=0; private after=0;
-  constructor({size=24,seed=9472}:{size?:number;seed?:number}={}) {
+  constructor({size=24,seed=9472,pigmentMode='legacy'}:{size?:number;seed?:number;pigmentMode?:'legacy'|'conservative'}={}) {
     if(!Number.isInteger(size)||size<8||size>48) throw new RangeError('Grid size must be 8–48');
-    this.size=size; const cells=size**3;
+    this.size=size; this.pigmentMode=pigmentMode; if(pigmentMode==='conservative')this.pigmentTransport=new PigmentTransport(size); const cells=size**3;
     this.density=new Float32Array(cells*4); this.velocity=new Float32Array(cells*3);
     this.pressure=new Float32Array(cells); this.divergence=new Float32Array(cells);
     this.pressureSolver=new PeriodicPressure(size); this.scratch=new Float32Array(cells*4); this.reset(seed);
@@ -29,6 +30,10 @@ export class InkSimulation {
     }
     for(let c=0;c<3;c++) for(let j=0;j<6;j++) this.inject(0.30+c*0.19+(random()-.5)*.1,.60+(random()-.5)*.18,.5+(random()-.5)*.18,c as 0|1|2,0.65);
   }
+  setPigmentMode(mode:'legacy'|'conservative'):void{
+    this.pigmentMode=mode;
+    this.pigmentTransport=mode==='conservative'?(this.pigmentTransport??new PigmentTransport(this.size)):undefined;
+  }
   /** Apply finite physical coefficients; vorticity controls artistic solenoidal forcing. */
   configure(params:Partial<InkParameters>):void {
     for(const [key,value] of Object.entries(params)) {
@@ -45,6 +50,23 @@ export class InkSimulation {
       const q=this.index(i,j,k);this.density[q*4+pigment]!+=w*amount;
       for(let c=0;c<3;c++) this.velocity[q*3+c]!+=w*force[c]!;
     }
+    this.updateAlpha();
+  }
+  /** Deposit a prescribed integrated pigment mass in unit-cube units, on a
+   * periodic Gaussian kernel. Radius is the Gaussian standard deviation.
+   * This is a scalar source, not a solved physical nozzle boundary. */
+  injectMass(x:number,y:number,z:number,pigment:0|1|2,mass:number,radius:number):void {
+    if(![x,y,z,mass,radius].every(Number.isFinite)||mass<0||radius<1/this.size/2||radius>.25||![0,1,2].includes(pigment))throw new RangeError('Invalid mass source');
+    const n=this.size;
+    const wrap=(v:number)=>v-Math.round(v);
+    let total=0;
+    for(let k=0;k<n;k++)for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      const r=(wrap(i/n-x)**2+wrap(j/n-y)**2+wrap(k/n-z)**2)/(2*radius*radius);
+      const w=r<12.5?Math.exp(-r):0;
+      this.scratch[4*this.index(i,j,k)]=w;total+=w;
+    }
+    const scale=mass*n**3/total;
+    for(let i=0;i<n**3;i++)this.density[i*4+pigment]+=this.scratch[4*i]*scale;
     this.updateAlpha();
   }
   private updateAlpha():void {for(let i=0;i<this.size**3;i++)this.density[i*4+3]=this.density[i*4]!+this.density[i*4+1]!+this.density[i*4+2]!;}
@@ -90,8 +112,8 @@ export class InkSimulation {
       this.velocity[i*3+1]!-=dt*p.buoyancy*this.density[i*4+3]!*.08;
       this.velocity[i*3+2]!+=dt*p.vorticity*.08*Math.cos(x*k-this.time)*Math.sin(y*k);
     }
-    this.project();this.transport(this.density,4,dt,p.diffusion);this.updateAlpha();
+    this.project();if(this.pigmentTransport)this.pigmentTransport.advance(this.density,this.velocity,dt,p.diffusion);else this.transport(this.density,4,dt,p.diffusion);this.updateAlpha();
   }
   /** Actual scalar diagnostics; memory excludes renderer allocations. */
-  inspect() {let mass=0,maxVelocity=0;for(let i=0;i<this.size**3;i++){mass+=this.density[i*4+3]!;maxVelocity=Math.max(maxVelocity,Math.hypot(this.velocity[i*3]!,this.velocity[i*3+1]!,this.velocity[i*3+2]!));}return {time:this.time,densityMass:mass/this.size**3,maxVelocity,divergenceBefore:this.before,divergenceAfter:this.after,pressureIterations:this.sweeps,memoryBytes:this.density.byteLength+this.velocity.byteLength+this.pressure.byteLength+this.divergence.byteLength+this.pressureSolver.memoryBytes+this.scratch.byteLength};}
+  inspect() {let mass=0,maxVelocity=0;for(let i=0;i<this.size**3;i++){mass+=this.density[i*4+3]!;maxVelocity=Math.max(maxVelocity,Math.hypot(this.velocity[i*3]!,this.velocity[i*3+1]!,this.velocity[i*3+2]!));}return {time:this.time,densityMass:mass/this.size**3,maxVelocity,divergenceBefore:this.before,divergenceAfter:this.after,pressureIterations:this.sweeps,pigmentMode:this.pigmentMode,memoryBytes:(this.pigmentTransport?.memoryBytes??0)+this.density.byteLength+this.velocity.byteLength+this.pressure.byteLength+this.divergence.byteLength+this.pressureSolver.memoryBytes+this.scratch.byteLength};}
 }

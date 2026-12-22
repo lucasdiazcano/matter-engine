@@ -18,6 +18,13 @@ test('laboratory pauses, advances, injects and resets',async({page})=>{
  await page.getByLabel('Study').selectOption('baseline');
  await expect(c).toHaveAttribute('data-ticks','0');
  await expect(footer).toContainText('pigment');
+ await page.getByLabel('Transport').selectOption('legacy');
+ await page.getByLabel('Study').selectOption('jets');
+ await expect(footer).toContainText('pigment 0.0000');
+ await page.getByLabel('Transport').selectOption('conservative');
+ await page.getByRole('button',{name:'Step',exact:true}).click();
+ await expect(c).toHaveAttribute('data-ticks','1');
+ await expect(footer).toContainText('pigment 0.0003');
  expect(errors).toEqual([]);
 });
 test('one host renderer keeps scene, target and sentinel after volume disposal',async({page})=>{
