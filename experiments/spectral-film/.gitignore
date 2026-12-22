@@ -1,0 +1,9 @@
+__pycache__/
+*.npy
+*.bin
+*.mp4
+*.png
+*.md5
+npm-cache/
+node_modules/
+server.log
