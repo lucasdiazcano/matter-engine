@@ -1,0 +1,9 @@
+*.png
+*.mp4
+*.log
+*metrics.json
+frames-*/
+v1/
+v2/
+drop-v*.js
+node_modules/
