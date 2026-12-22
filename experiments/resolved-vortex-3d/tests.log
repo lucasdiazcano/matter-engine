@@ -1,0 +1,13 @@
+test_analytic_shear (test_vortex.TestVortex.test_analytic_shear) ... ok
+test_initial (test_vortex.TestVortex.test_initial) ... ok
+test_inviscid_energy (test_vortex.TestVortex.test_inviscid_energy) ... ok
+test_project (test_vortex.TestVortex.test_project) ... ok
+test_viscous_budget (test_vortex.TestVortex.test_viscous_budget) ... ok
+test_discrete_projection (test_tracer.Transport.test_discrete_projection) ... ok
+test_invariant (test_tracer.Transport.test_invariant) ... ok
+test_positive_conservative (test_tracer.Transport.test_positive_conservative) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.809s
+
+OK
