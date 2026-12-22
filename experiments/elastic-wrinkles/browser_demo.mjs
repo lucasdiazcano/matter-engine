@@ -6,7 +6,9 @@ panel.setAttribute('aria-label','Elastic wrinkles controls');
 panel.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#101b2b;border:1px solid #52667d;color:#e6eef9;font:14px system-ui;border-radius:10px';
 panel.innerHTML='<button type="button" id="play">Play</button><button type="button" id="reset">Reset</button><label>Model time <input type="range" id="seek" min="0" max="95" value="0" aria-label="Model time" /></label><span id="time">0.0</span><label><input type="checkbox" id="quality" checked /> Fine normals</label><span>One axis above threshold · two axes above threshold</span>';
 document.body.append(panel);
+const canvas=document.querySelector('canvas');
 const play=panel.querySelector('#play'),reset=panel.querySelector('#reset'),seek=panel.querySelector('#seek'),quality=panel.querySelector('#quality'),time=panel.querySelector('#time');
+play.style.minWidth='72px';reset.style.minWidth='72px';
 let frame=0,playing=false,raf=0,origin=0,ready=false;
 function draw(){
  if(!ready)return;
@@ -16,7 +18,9 @@ function draw(){
 function resize(){
  if(!ready)return;
  const dpr=Math.min(devicePixelRatio||1,1.5);
- let w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);
+ const available=Math.max(1,innerHeight-panel.getBoundingClientRect().height-32);
+ canvas.style.width='100vw';canvas.style.height=available+'px';
+ let w=Math.round(innerWidth*dpr),h=Math.round(available*dpr);
  const scale=Math.min(1,Math.sqrt(2073600/(w*h)));
  w=Math.max(1,Math.floor(w*scale));h=Math.max(1,Math.floor(h*scale));
  lab.setSize(w,h);draw();
@@ -39,6 +43,7 @@ reset.addEventListener('click',()=>{stop();frame=0;draw();});
 seek.addEventListener('input',()=>{stop();frame=Number(seek.value);draw();});
 quality.addEventListener('change',draw);
 addEventListener('resize',resize);
+const observer=new ResizeObserver(()=>{if(ready)resize();});observer.observe(panel);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 play.disabled=reset.disabled=seek.disabled=quality.disabled=true;
 try{await lab.init();ready=true;resize();play.disabled=reset.disabled=seek.disabled=quality.disabled=false;

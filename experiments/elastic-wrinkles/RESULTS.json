@@ -580,14 +580,15 @@
     "errors": []
   },
   "interactive_demo": {
-    "pausedFrame": "4",
+    "pausedFrame": "5",
     "seek95": true,
     "qualitySwitch": true,
     "reset": true,
     "landscapeSize": [
       844,
-      390
+      279
     ],
+    "controlsOutsideCanvas": true,
     "rawRequests": 0,
     "errors": []
   },

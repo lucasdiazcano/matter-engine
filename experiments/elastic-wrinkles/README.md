@@ -125,7 +125,8 @@ compact only after device measurement.
 The local opt-in demo `browser.html?play=1` has play/pause, seek, reset,
 resolution budget and fine-normal control. Actual 390×844 emulated
 viewport test held picture and time during pause, sought to 95, toggled
-quality, reset and resized to 844×390, no raw fetch/errors. Playback
+quality, reset and resized to 844×390 viewport (844×279 canvas); controls
+remain outside the rendered canvas in both orientations, no raw fetch/errors. Playback
 uses the model's sampled times; actual interactive cadence depends on
 hardware. No portfolio, Doc Engine, approved clouds or published site
 was changed.

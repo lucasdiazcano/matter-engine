@@ -8,6 +8,8 @@ const url=process.env.LAB_URL||'http://127.0.0.1:8765/browser.html';
  await page.route('**/*.f32',r=>r.abort());
  await page.goto(url+'?play=1');await page.waitForSelector('[data-ready=true]');
  const image=()=>page.evaluate(()=>document.querySelector('canvas').toDataURL());
+ const noOverlap=()=>page.evaluate(()=>document.querySelector('canvas').getBoundingClientRect().bottom<=document.querySelector('section').getBoundingClientRect().top);
+ if(!await noOverlap())throw Error('mobile panel overlaps specimen');
  const initial=await image();
  await page.getByRole('button',{name:'Play',exact:true}).click();
  await page.waitForFunction(()=>Number(document.querySelector('#seek').value)>3);
@@ -23,7 +25,7 @@ const url=process.env.LAB_URL||'http://127.0.0.1:8765/browser.html';
  if(await page.locator('#seek').inputValue()!=='0')throw Error('reset failed');
  await page.setViewportSize({width:844,height:390});await page.waitForTimeout(250);
  const size=await page.evaluate(()=>[document.querySelector('canvas').width,document.querySelector('canvas').height]);
- if(size[0]<=size[1]||requests.some(x=>x.endsWith('.f32'))||errors.length)throw Error('demo contract failed');
- console.log(JSON.stringify({pausedFrame:frozen,seek95:true,qualitySwitch:true,reset:true,landscapeSize:size,rawRequests:0,errors},null,2));
+ if(size[0]<=size[1]||!await noOverlap()||requests.some(x=>x.endsWith('.f32'))||errors.length)throw Error('demo contract failed');
+ console.log(JSON.stringify({pausedFrame:frozen,seek95:true,qualitySwitch:true,reset:true,landscapeSize:size,controlsOutsideCanvas:true,rawRequests:0,errors},null,2));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
