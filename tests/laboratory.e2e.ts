@@ -1,0 +1,37 @@
+import {expect,test} from '@playwright/test';
+test('laboratory pauses, advances, injects and resets',async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error'&&/shader|GL_INVALID|THREE/i.test(m.text()))errors.push(m.text());});
+ await page.goto('/');
+ const c=page.locator('canvas');
+ await page.getByRole('button',{name:'Pause'}).click();
+ await page.getByRole('button',{name:'Reset'}).click();
+ await expect(c).toHaveAttribute('data-ticks','0');
+ await page.getByRole('button',{name:'Step',exact:true}).click();
+ await expect(c).toHaveAttribute('data-ticks','1');
+ const footer=page.locator('footer');
+ const before=await footer.innerText();
+ await page.getByRole('button',{name:'Add cyan ink'}).click();
+ await expect(footer).not.toHaveText(before);
+ await expect(c).toHaveAttribute('data-ticks','1');
+ await page.getByLabel('Study').selectOption('baseline');
+ await expect(c).toHaveAttribute('data-ticks','0');
+ await expect(footer).toContainText('pigment');
+ expect(errors).toEqual([]);
+});
+test('one host renderer keeps scene, target and sentinel after volume disposal',async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.goto('/tests/volume-fixture.html');
+ await page.waitForFunction(()=>Object.hasOwn(window,'volumeAudit'));
+ const a=await page.evaluate(()=>(window as unknown as {volumeAudit:()=>{center:{weight:number;centroid:number};moved:{weight:number;centroid:number};cleared:{weight:number};attached:boolean;preserved:boolean;detached:boolean;disposals:number;sentinelCount:number}}).volumeAudit());
+ expect(a.center.weight).toBeGreaterThan(400);
+ expect(a.moved.centroid-a.center.centroid).toBeGreaterThan(10);
+ expect(a.cleared.weight).toBe(0);
+ expect(a.sentinelCount).toBeGreaterThan(0);
+ expect(a.attached&&a.preserved&&a.detached).toBe(true);
+ expect(a.disposals).toBe(1);
+ expect(errors).toEqual([]);
+});

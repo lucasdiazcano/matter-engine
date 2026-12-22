@@ -9,8 +9,10 @@ export interface VolumeOptions {
 
 const vertexShader = `
 varying vec3 vPosition;
+varying vec3 vEye;
 void main() {
   vPosition = position;
+  vEye = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }`;
 
@@ -24,6 +26,7 @@ uniform float exposure;
 uniform int steps;
 uniform int debugMode;
 varying vec3 vPosition;
+varying vec3 vEye;
 vec3 samplePigment(vec3 p) {
   if (any(lessThan(p, vec3(-0.5))) || any(greaterThan(p, vec3(0.5)))) return vec3(0.0);
   return max(texture(density, p + 0.5).rgb, vec3(0.0));
@@ -38,10 +41,10 @@ float shadow(vec3 p) {
   return exp(-tau);
 }
 void main() {
-  vec3 ray = normalize(vPosition - cameraPosition);
-  vec3 safeRay = mix(vec3(1e-7), ray, greaterThan(abs(ray), vec3(1e-7)));
-  vec3 a = (-0.5 - cameraPosition) / safeRay;
-  vec3 b = (0.5 - cameraPosition) / safeRay;
+  vec3 ray = normalize(vPosition - vEye);
+  vec3 safeRay = mix(vec3(-1.0), vec3(1.0), greaterThanEqual(ray, vec3(0.0))) * max(abs(ray), vec3(1e-7));
+  vec3 a = (-0.5 - vEye) / safeRay;
+  vec3 b = (0.5 - vEye) / safeRay;
   vec3 nearT = min(a, b), farT = max(a, b);
   float begin = max(0.0, max(nearT.x, max(nearT.y, nearT.z)));
   float end = min(farT.x, min(farT.y, farT.z));
@@ -51,7 +54,7 @@ void main() {
   vec3 color = vec3(0.0);
   for (int i = 0; i < 128; i++) {
     if (i >= steps || transmittance < 0.005) break;
-    vec3 p = cameraPosition + ray * (begin + (float(i) + 0.5) * ds);
+    vec3 p = vEye + ray * (begin + (float(i) + 0.5) * ds);
     vec3 pigment = samplePigment(p);
     float total = dot(pigment, vec3(1.0));
     if (total < 0.0001) continue;
@@ -81,6 +84,12 @@ export class InkVolume {
   private readonly geometry = new THREE.BoxGeometry(1, 1, 1);
   private readonly mesh: THREE.Mesh;
   private disposed = false;
+
+  /** Parent this object to a host scene and let its existing loop render it.
+   * Use the same WebGL renderer supplied to the constructor. No separate
+   * render() call is needed in host mode, and dispose() leaves the host alone.
+   */
+  get object(): THREE.Object3D { return this.mesh; }
 
   /** Bind an RGBA grid: RGB are independently transported pigment concentrations. */
   constructor(private readonly renderer: THREE.WebGLRenderer,
@@ -128,7 +137,7 @@ export class InkVolume {
 
   /** Composite into the currently selected target and viewport without clearing it. */
   render(): void {
-    if (this.disposed) return;
+    if (this.disposed || this.mesh.parent !== this.scene) return;
     const autoClear = this.renderer.autoClear;
     try {
       this.renderer.autoClear = false;
@@ -140,7 +149,7 @@ export class InkVolume {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    this.scene.remove(this.mesh);
+    this.mesh.removeFromParent();
     this.geometry.dispose();
     this.material.dispose();
     this.texture.dispose();

@@ -1,8 +1,15 @@
 {
-  "name": "matter-engine", "version": "0.1.0", "private": true, "type": "module",
+  "name": "matter-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
   "description": "Local-first three-dimensional ink simulation and volumetric graphics laboratory",
-  "engines": { "node": ">=22" },
-  "workspaces": ["packages/*"],
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
@@ -12,6 +19,20 @@
     "render": "node scripts/render.mjs",
     "benchmark": "node scripts/benchmark.mjs"
   },
-  "dependencies": { "three": "0.188.0", "react": "19.3.1", "react-dom": "19.3.1" },
-  "devDependencies": { "@types/node": "^22.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "@types/three": "^0.183.0", "typescript": "~5.9.3", "vite": "6.4.6", "vitest": "3.2.7", "@playwright/test": "1.66.1" }
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.183.0",
+    "esbuild": "^0.25.12",
+    "typescript": "~5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
 }

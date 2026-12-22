@@ -1,24 +1,25 @@
 import {sample, seededRandom} from '../../math/src/index';
+import {PeriodicPressure} from './pressure';
 export interface InkParameters { viscosity:number; diffusion:number; buoyancy:number; vorticity:number }
 /** CPU periodic-cube research solver. Density is RGBA: three pigments and their sum. */
 export class InkSimulation {
   readonly size:number; readonly density:Float32Array; readonly velocity:Float32Array;
   readonly pressure:Float32Array; readonly divergence:Float32Array;
   parameters:InkParameters={viscosity:0.0001,diffusion:0.00002,buoyancy:0.12,vorticity:0.15};
-  private scratch:Float32Array; private p2:Float32Array; private time=0;
+  private scratch:Float32Array; private pressureSolver:PeriodicPressure; private sweeps=0; private time=0;
   private before=0; private after=0;
   constructor({size=24,seed=9472}:{size?:number;seed?:number}={}) {
     if(!Number.isInteger(size)||size<8||size>48) throw new RangeError('Grid size must be 8–48');
     this.size=size; const cells=size**3;
     this.density=new Float32Array(cells*4); this.velocity=new Float32Array(cells*3);
     this.pressure=new Float32Array(cells); this.divergence=new Float32Array(cells);
-    this.p2=new Float32Array(cells); this.scratch=new Float32Array(cells*4); this.reset(seed);
+    this.pressureSolver=new PeriodicPressure(size); this.scratch=new Float32Array(cells*4); this.reset(seed);
   }
   private index(x:number,y:number,z:number):number {const n=this.size;return (x+n)%n+n*((y+n)%n+n*((z+n)%n));}
   /** Restore reproducible pigment clouds and smooth vortical initial velocity. */
   reset(seed=9472):void {
     if(!Number.isFinite(seed)) throw new RangeError('Finite seed required');
-    this.time=0; this.density.fill(0); this.velocity.fill(0); this.pressure.fill(0);
+    this.time=this.before=this.after=this.sweeps=0; this.divergence.fill(0); this.density.fill(0); this.velocity.fill(0); this.pressure.fill(0);
     const random=seededRandom(seed), phase=random()*Math.PI*2,n=this.size;
     for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++) {
       const i=this.index(x,y,z)*3, k=2*Math.PI/n;
@@ -57,13 +58,9 @@ export class InkSimulation {
   }
   /** Matched backward divergence / forward gradient periodic pressure projection. */
   project(iterations=32):void {
-    const n=this.size;this.before=this.divergenceRms();this.pressure.fill(0);
-    for(let iteration=0;iteration<iterations;iteration++) {
-      for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++) {
-        const i=this.index(x,y,z),p=this.pressure;
-        this.p2[i]=(p[this.index(x+1,y,z)]!+p[this.index(x-1,y,z)]!+p[this.index(x,y+1,z)]!+p[this.index(x,y-1,z)]!+p[this.index(x,y,z+1)]!+p[this.index(x,y,z-1)]!-this.divergence[i]!/(n*n))/6;
-      }this.pressure.set(this.p2);
-    }
+    const n=this.size;
+    this.before=this.divergenceRms();
+    this.sweeps=this.pressureSolver.solve(this.divergence,this.pressure,iterations);
     for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++) {
       const i=this.index(x,y,z),p=this.pressure;
       this.velocity[i*3]!-=n*(p[this.index(x+1,y,z)]!-p[i]!);
@@ -96,5 +93,5 @@ export class InkSimulation {
     this.project();this.transport(this.density,4,dt,p.diffusion);this.updateAlpha();
   }
   /** Actual scalar diagnostics; memory excludes renderer allocations. */
-  inspect() {let mass=0,maxVelocity=0;for(let i=0;i<this.size**3;i++){mass+=this.density[i*4+3]!;maxVelocity=Math.max(maxVelocity,Math.hypot(this.velocity[i*3]!,this.velocity[i*3+1]!,this.velocity[i*3+2]!));}return {time:this.time,densityMass:mass/this.size**3,maxVelocity,divergenceBefore:this.before,divergenceAfter:this.after,memoryBytes:this.density.byteLength+this.velocity.byteLength+this.pressure.byteLength+this.divergence.byteLength+this.p2.byteLength+this.scratch.byteLength};}
+  inspect() {let mass=0,maxVelocity=0;for(let i=0;i<this.size**3;i++){mass+=this.density[i*4+3]!;maxVelocity=Math.max(maxVelocity,Math.hypot(this.velocity[i*3]!,this.velocity[i*3+1]!,this.velocity[i*3+2]!));}return {time:this.time,densityMass:mass/this.size**3,maxVelocity,divergenceBefore:this.before,divergenceAfter:this.after,pressureIterations:this.sweeps,memoryBytes:this.density.byteLength+this.velocity.byteLength+this.pressure.byteLength+this.divergence.byteLength+this.pressureSolver.memoryBytes+this.scratch.byteLength};}
 }

@@ -1,17 +1,38 @@
 # Matter Engine
 
-Local-first computational graphics and three-dimensional ink simulation. Initial research and implementation checkpoint; not a finished engine.
+A private, local-first laboratory for computational graphics. The first
+working exhibit is a small periodic ink volume, simulated on the CPU and
+rendered in WebGL 2. This is a research prototype, not a calibrated model
+of ink in a tank.
 
-## Current state
+## Run the laboratory
 
-- TypeScript CPU ink solver and mathematical utilities under `packages/fluids` and `packages/math`.
-- Three.js volume renderer under `packages/rendering`.
-- Vite, Vitest and React dependency setup.
+Use Node.js 22+, then `npm ci` and `npm run dev`. Open the local Vite URL.
+The lab supports pause, individual steps, reproducible reset, and a cyan
+injection. Switch between the original blobs and two curled initial
+streams under the same optics. Its fixed simulation step is independent of frame time; the
+interactive clock drops backlog if the computer cannot keep up. Nothing
+is sent to a remote service.
 
-The interactive laboratory, public SDK and offline pipeline are not implemented yet. The HTML entry currently targets the planned laboratory entry point. Do not treat this checkpoint as a working application or as a quantitatively validated simulation.
+- `npm run build`, `npm run typecheck`, `npm test`: production bundle,
+  type verification, numerical contracts.
+- `npx playwright install chromium`, then `npm run test:browser`: local
+  WebGL and caller-owned renderer tests. Alternatively set
+  `MATTER_CHROMIUM_PATH` to an installed browser; Linux software WebGL can
+  be requested with `MATTER_SOFTWARE_WEBGL=1`.
+- `npm run benchmark`: local CPU pressure and 24-step timings.
+- `npm run build && npm run render`: real browser capture from the
+  production bundle, with the same Chromium options as above.
 
-## Development
+## Embed without a second renderer
 
-Node.js 22 or newer is required. Install with `npm ci`. Run numerical tests with `npm test` and type checks with `npm run typecheck`. `npm run dev` and `npm run build` require completing the laboratory entry point first.
+Create `InkSimulation` and `InkVolume(hostRenderer, simulation)`. Parent
+`volume.object` to the host's scene, advance and upload from the host's
+clock, and render with the host renderer and camera as usual. When
+unmounting, `volume.dispose()` removes the object and frees owned
+resources without clearing or disposing the host. The standalone
+`volume.render()` uses its own scene and camera only while it owns the
+mesh. Keep both consumers separate; this repository does not publish
+or deploy them.
 
-See `PROGRESS.md` and `NEXT_STEPS.md` for continuation. No changes are made to portfolio, documentary-engine or spatial-asset-engine.
+See [PROGRESS](PROGRESS.md) and [NEXT STEPS](NEXT_STEPS.md).
