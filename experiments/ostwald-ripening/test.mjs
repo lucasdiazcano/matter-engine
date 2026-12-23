@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {initial,solve,stats,at,rates} from './model.mjs';
+const sum=q=>q.reduce((a,b)=>a+b,0);
+test('seeded initial conditions',()=>{assert.deepEqual(initial(3),initial(3));assert.notDeepEqual(initial(4),initial(3))});
+test('monodisperse stationary',()=>assert.deepEqual(solve([1,1,1],{duration:2}).frames.at(-1).q,[1,1,1]));
+test('volume derivative vanishes',()=>assert.ok(Math.abs(sum(rates([.1,1,4,8],[0,1,2,3])))<1e-13));
+test('two particles dissolve without disappearing mass',()=>{let s=solve([.1,8],{duration:2});assert.equal(s.events.length,1);assert.equal(s.frames.at(-1).q[0],0);assert.ok(Math.abs(s.frames.at(-1).q[1]-8.1)<1e-12)});
+test('seed ensemble positivity, volume, area and event monotonicity',()=>{for(let seed=0;seed<80;seed++){let s=solve(initial(seed,32),{duration:6});let prev=Infinity,prevCount=Infinity;for(let f of s.frames){let st=stats(f.q);assert.ok(f.q.every(x=>x>=0));assert.ok(Math.abs(st.volume-s.M)<s.M*1e-11);assert.ok(st.area<=prev+1e-10);assert.ok(st.count<=prevCount);prev=st.area;prevCount=st.count}assert.ok(s.events.every((e,i)=>!i||e.t>=s.events[i-1].t));}});
+test('interpolation conserves volume and honors extinction',()=>{let s=solve(initial(),{duration:8});for(let t=0;t<8;t+=.0123)assert.ok(Math.abs(sum(at(s,t))-s.M)<1e-10);for(let e of s.events)assert.ok(at(s,e.t)[e.i]<1e-10)});
+test('refinement improves trajectory',()=>{let q=initial(2,20),err=d=>{let a=solve(q,{duration:3,dt:d}),b=solve(q,{duration:3,dt:.0002});return Math.max(...a.frames.at(-1).q.map((x,i)=>Math.abs(x-b.frames.at(-1).q[i])))};assert.ok(err(.005)<err(.02)/2)});
+test('invalid inputs rejected',()=>{for(let q of [[0],[-1,2],[NaN],[Infinity],[]])assert.throws(()=>solve(q));assert.throws(()=>solve([1],{dt:0}))});
