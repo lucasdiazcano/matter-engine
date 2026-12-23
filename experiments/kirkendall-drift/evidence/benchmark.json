@@ -1,0 +1,131 @@
+[
+  {
+    "name": "Equal intrinsic diffusivities",
+    "da": 0.58,
+    "db": 0.58,
+    "reference_seconds": 6.184928757999984,
+    "reference_nfev": 76613,
+    "reference_marker": 0.0,
+    "runs": [
+      {
+        "n": 128,
+        "steps": 576,
+        "seconds": 0.032955333999979075,
+        "max_mass_error": 2.220446049250313e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 9.724346359912304e-05,
+        "final_marker": 0.0,
+        "max_marker_error": 0.0
+      },
+      {
+        "n": 256,
+        "steps": 1728,
+        "seconds": 0.09549554699998453,
+        "max_mass_error": 1.7763568394002505e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 3.109358870782919e-05,
+        "final_marker": 0.0,
+        "max_marker_error": 0.0
+      },
+      {
+        "n": 512,
+        "steps": 6336,
+        "seconds": 0.36775343499999735,
+        "max_mass_error": 4.440892098500626e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 5.2677847577968465e-06,
+        "final_marker": 0.0,
+        "max_marker_error": 0.0
+      }
+    ]
+  },
+  {
+    "name": "A diffuses faster",
+    "da": 1.0,
+    "db": 0.16,
+    "reference_seconds": 10.263922444000002,
+    "reference_nfev": 131657,
+    "reference_marker": -0.521566137500396,
+    "runs": [
+      {
+        "n": 128,
+        "steps": 768,
+        "seconds": 0.04125133400003733,
+        "max_mass_error": 2.220446049250313e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 0.00011059723361742724,
+        "final_marker": -0.5188176735605708,
+        "max_marker_error": 0.0027484639398251964
+      },
+      {
+        "n": 256,
+        "steps": 2880,
+        "seconds": 0.15654697899998382,
+        "max_mass_error": 6.217248937900877e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 3.3442463974112164e-05,
+        "final_marker": -0.5209003739264838,
+        "max_marker_error": 0.000665763573912237
+      },
+      {
+        "n": 512,
+        "steps": 10944,
+        "seconds": 0.6107120350000059,
+        "max_mass_error": 1.3322676295501878e-14,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 6.391349622273232e-06,
+        "final_marker": -0.5214020319625136,
+        "max_marker_error": 0.00016410553788248627
+      }
+    ]
+  },
+  {
+    "name": "B diffuses faster",
+    "da": 0.16,
+    "db": 1.0,
+    "reference_seconds": 10.490932387999976,
+    "reference_nfev": 131657,
+    "reference_marker": 0.5215661375003963,
+    "runs": [
+      {
+        "n": 128,
+        "steps": 768,
+        "seconds": 0.04115343899997015,
+        "max_mass_error": 8.881784197001252e-16,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 0.0001105972336174112,
+        "final_marker": 0.5188176735605708,
+        "max_marker_error": 0.0027484639398254185
+      },
+      {
+        "n": 256,
+        "steps": 2880,
+        "seconds": 0.1547424400000068,
+        "max_mass_error": 1.3322676295501878e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 3.3442463974087336e-05,
+        "final_marker": 0.5209003739264836,
+        "max_marker_error": 0.000665763573912681
+      },
+      {
+        "n": 512,
+        "steps": 10944,
+        "seconds": 0.6359089099999551,
+        "max_mass_error": 3.552713678800501e-15,
+        "min_c": 0.09999999999999998,
+        "max_c": 0.9,
+        "profile_rms": 6.391349622278912e-06,
+        "final_marker": 0.521402031962514,
+        "max_marker_error": 0.00016410553788226423
+      }
+    ]
+  }
+]

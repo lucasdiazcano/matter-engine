@@ -1,0 +1,27 @@
+{
+  "meshes": [
+    {
+      "name": "A diffuses faster",
+      "vertices": 16416,
+      "triangles": 32828,
+      "volume": 4.715736813238666,
+      "compositionAttributeError": 0.0,
+      "colorAttributeError": 0.0,
+      "marker_x": -0.41712161898612976,
+      "expected_marker_x": -0.41712162557001087
+    },
+    {
+      "name": "B diffuses faster",
+      "vertices": 16416,
+      "triangles": 32828,
+      "volume": 4.715736813238667,
+      "compositionAttributeError": 0.0,
+      "colorAttributeError": 0.0,
+      "marker_x": 0.41712161898612976,
+      "expected_marker_x": 0.4171216255700112
+    }
+  ],
+  "seconds": 103.83651254900002,
+  "rssKiB": 326176,
+  "samples": 144
+}

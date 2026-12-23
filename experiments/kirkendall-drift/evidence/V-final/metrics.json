@@ -1,0 +1,16 @@
+{
+  "frames": 192,
+  "componentChecks": 384,
+  "maxColorOrConcentrationError": 2.9802253664890088e-8,
+  "maxMarkerError": 5.551115123125783e-17,
+  "drawCallsPerSpecimen": [
+    10,
+    10
+  ],
+  "medianCaptureMs": 489.64774899999975,
+  "viewport": {
+    "width": 720,
+    "height": 1280
+  },
+  "deviceScale": 1.5
+}

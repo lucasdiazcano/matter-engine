@@ -1,0 +1,13 @@
+test_constant (tests.TestDarken.test_constant) ... ok
+test_equal_diffusivity_marker_and_neumann_mode (tests.TestDarken.test_equal_diffusivity_marker_and_neumann_mode) ... ok
+test_invalid (tests.TestDarken.test_invalid) ... ok
+test_lab_flux_identity (tests.TestDarken.test_lab_flux_identity) ... ok
+test_marker_order (tests.TestDarken.test_marker_order) ... ok
+test_mass_bounds_variance (tests.TestDarken.test_mass_bounds_variance) ... ok
+test_nonlinear_flux_exact_potential_difference (tests.TestDarken.test_nonlinear_flux_exact_potential_difference) ... ok
+test_swap_species_reflects_marker (tests.TestDarken.test_swap_species_reflects_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.265s
+
+OK
