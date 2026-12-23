@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capillary topology lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071019;color:#e7f0f4;font:16px system-ui,sans-serif;overflow-x:hidden}
+main{max-width:1600px;margin:auto;padding:25px 32px 22px;display:flex;flex-direction:column;height:100svh;gap:12px}
+.kicker{font-size:14px;font-weight:750;letter-spacing:.16em;color:#dbbd81}
+h1{margin:0;font-size:clamp(26px,4.1vw,45px);letter-spacing:-.035em;line-height:1.13}
+p{margin:0;color:#9bb0bf;font-size:clamp(14px,1.65vw,19px);line-height:1.32}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;flex:1;min-height:0}
+.panel{border:1px solid #293f50;border-radius:14px;background:radial-gradient(ellipse at 48% 32%,#203845 0%,#101e2a 45%,#0b1620 80%);position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.panel header{padding:15px 18px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.panel h2{font-size:clamp(19px,2.3vw,29px);margin:0;font-weight:650;letter-spacing:-.02em}
+.label{font-size:12px;letter-spacing:.08em;color:#9cb2c2;white-space:nowrap}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stats{display:flex;justify-content:space-between;padding:0 18px 15px;gap:8px}
+.stat{flex:1;padding-top:9px;border-top:1px solid #304758}
+.stat b{font-size:clamp(21px,2.5vw,30px);font-variant-numeric:tabular-nums;display:block;color:#a4ecff}
+.stat span{font-size:13px;color:#a5b7c6}
+.foot{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.foot strong{font-size:clamp(15px,1.7vw,19px);color:#f1d3a0}
+#clock{color:#dbeaf1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#note{font-size:13px}
+.controls{display:flex;gap:10px;align-items:center}
+button{background:#172938;border:1px solid #3c596d;border-radius:6px;color:#e9f5ff;padding:7px 13px;cursor:pointer}
+input{flex:1;min-width:0}
+body.capture .controls{display:none}
+@media(max-width:750px){main{padding:24px 20px 20px;gap:12px}.grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.stage{min-height:0}.panel header{padding:12px 14px 0}.stats{padding:0 14px 12px}.foot{align-items:flex-start} #note{font-size:12px}}
+@media(max-width:420px){main{padding:12px 10px;gap:6px}.stage{min-height:0}.grid{gap:9px}.panel h2{font-size:17px}.panel header{padding:8px 10px 0}.label{font-size:10px}.stats{padding:0 10px 8px}.stat b{font-size:20px}.stat span{font-size:11px}.foot strong{font-size:13px}}
+</style><body><main>
+<div class="kicker">MATTER ENGINE / HYDRAULIC GRAPH</div>
+<h1 id="title">Connectivity changes which pore fills first</h1>
+<p id="subtitle"></p>
+<div class="grid">
+<section class="panel"><header><h2 id="heading0"></h2><span class="label" id="label0"></span></header><div class="stage" id="stage0"></div><div class="stats"><div class="stat"><span>Small pore (lower)</span><b id="s0a"></b></div><div class="stat"><span>Large pore (upper)</span><b id="s0b"></b></div><div class="stat"><span id="lbl0">Added fluid</span><b id="s0c"></b></div></div></section>
+<section class="panel"><header><h2 id="heading1"></h2><span class="label" id="label1"></span></header><div class="stage" id="stage1"></div><div class="stats"><div class="stat"><span>Small pore (lower)</span><b id="s1a"></b></div><div class="stat"><span>Large pore (upper)</span><b id="s1b"></b></div><div class="stat"><span id="lbl1">Added fluid</span><b id="s1c"></b></div></div></section>
+</div><div class="foot"><strong id="takeaway"></strong><span id="clock"></span></div>
+<p id="note">3D cutaway · tube radii and lengths in mm · quasi-steady piston fronts · stops at first breakthrough</p>
+<div class="controls"><button id="play">Pause</button><button id="mode">Switch geometry</button><input type="range" min="0" max="144" value="0" id="seek"></div>
+</main><script type="module" src="./lab.js"></script></body></html>
