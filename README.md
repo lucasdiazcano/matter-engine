@@ -1,13 +1,13 @@
 # Matter Engine
 
-A private, local-first laboratory for computational graphics. The first
+A public, local-first laboratory for computational graphics. The first
 working exhibit is a small periodic ink volume, simulated on the CPU and
 rendered in WebGL 2. This is a research prototype, not a calibrated model
 of ink in a tank.
 
 ## Run the laboratory
 
-Use Node.js 22+, then `npm ci` and `npm run dev`. Open the local Vite URL.
+Use a supported Node.js version from `package.json`, then `npm ci --ignore-scripts` and `npm run dev`. Open the local Vite URL.
 The lab supports pause, individual steps, reproducible reset, and a cyan
 injection. Switch between the original blobs and two curled initial
 streams under the same optics. Its fixed simulation step is independent of frame time; the
@@ -36,3 +36,11 @@ mesh. Keep both consumers separate; this repository does not publish
 or deploy them.
 
 See [PROGRESS](PROGRESS.md) and [NEXT STEPS](NEXT_STEPS.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md). This is a local research prototype, not a hosted service. Historical branches are not supported releases; do not install their old dependencies without reviewing and updating them.
+
+Development security smoke: `npm run test:security`. It starts a
+loopback-only server and verifies that synthetic credential-shaped files
+cannot be served. It never uses real secrets.
