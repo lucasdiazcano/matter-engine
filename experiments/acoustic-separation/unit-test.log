@@ -1,0 +1,13 @@
+test_contrast (test_acoustic.Tests.test_contrast) ... ok
+test_convergence (test_acoustic.Tests.test_convergence) ... ok
+test_energy (test_acoustic.Tests.test_energy) ... ok
+test_force_potential (test_acoustic.Tests.test_force_potential) ... ok
+test_pressure_off_and_scaling (test_acoustic.Tests.test_pressure_off_and_scaling) ... ok
+test_stability (test_acoustic.Tests.test_stability) ... ok
+test_validation (test_acoustic.Tests.test_validation) ... ok
+test_zero_time_and_zero_contrast (test_acoustic.Tests.test_zero_time_and_zero_contrast) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.065s
+
+OK

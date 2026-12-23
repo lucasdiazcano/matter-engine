@@ -1,0 +1,54 @@
+{
+  "0": {
+    "contrast": 0.19999999999999998,
+    "peak_speed_m_s": 0.0001286796350910379,
+    "ka": 0.033510321638291124,
+    "viscous_layer_over_radius": 0.07052369794346955,
+    "rk4_max_error_m": {
+      "30": 3.1469780926128565e-09,
+      "60": 1.9923805097063485e-10,
+      "120": 1.2586236740330659e-11,
+      "240": 7.916753190506665e-13,
+      "480": 4.965125532940817e-14
+    },
+    "initial_median_distance_um": 181.63709500173306,
+    "final_median_distance_um": 0.012478012015731954,
+    "wrong_target_median_um": 374.9875219879843,
+    "within_12um_initial": 5,
+    "within_12um_final": 120,
+    "energy_increase_max_j": 0.0
+  },
+  "1": {
+    "contrast": -0.20000000000000004,
+    "peak_speed_m_s": -0.00012867963509103795,
+    "ka": 0.033510321638291124,
+    "viscous_layer_over_radius": 0.07052369794346955,
+    "rk4_max_error_m": {
+      "30": 8.587487011313226e-09,
+      "60": 5.659095467626732e-10,
+      "120": 3.643210256046303e-11,
+      "240": 2.312662648190633e-12,
+      "480": 1.4569953316750928e-13
+    },
+    "initial_median_distance_um": 186.34094609592515,
+    "final_median_distance_um": 0.012989564465631931,
+    "wrong_target_median_um": 374.98701043553433,
+    "within_12um_initial": 3,
+    "within_12um_final": 120,
+    "energy_increase_max_j": 0.0
+  },
+  "minimum_transverse_separation_um": 16.292888319616726,
+  "medium": {
+    "density": 1000.0,
+    "sound_speed": 1500.0,
+    "viscosity": 0.001,
+    "frequency": 1000000.0,
+    "pressure": 180000.0
+  },
+  "particle_count": 240,
+  "time_s": 9.1,
+  "negative_control_pressure_off": 0.0,
+  "half_pressure_speed_ratio": 0.25,
+  "half_radius_speed_ratio": 0.25,
+  "initial_volume_fraction": 0.00032680542245342955
+}
