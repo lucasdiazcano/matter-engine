@@ -1,0 +1,17 @@
+{
+  "coarse_independent_fft": {
+    "grid": 1024,
+    "samples_per_period": 16,
+    "max_order_error": 1.8487113633431631e-9,
+    "criterion": 1e-11,
+    "decision": "Reject for reference accuracy; 2048 and 32 samples per period reduce error to 5.551115123125783e-17."
+  },
+  "initial_browser_raw": {
+    "rmse": 0.011737681102440606,
+    "max": 0.9372549019607843,
+    "decision": "Reject. setViewport on render target applied device pixel ratio to raw target size. Use render target's native viewport."
+  },
+  "initial_surface": {
+    "decision": "Reject visually floating flat relief; replace with connected top/side/bottom geometry and moderate lighting."
+  }
+}
