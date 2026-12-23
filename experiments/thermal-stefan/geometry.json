@@ -1,0 +1,76 @@
+{
+  "uniform": [
+    {
+      "time": 0,
+      "enthalpy_solid": 1.0,
+      "raw_volume": 0.9993549877213294,
+      "display_volume": 0.9993549877213294,
+      "absolute_volume_change": 0.0
+    },
+    {
+      "time": 0.025,
+      "enthalpy_solid": 0.33784795524563704,
+      "raw_volume": 0.33923997075135776,
+      "display_volume": 0.33479987281585527,
+      "absolute_volume_change": 0.004440097935502485
+    },
+    {
+      "time": 0.05,
+      "enthalpy_solid": 0.1756540559960179,
+      "raw_volume": 0.17615478328083203,
+      "display_volume": 0.17316417195434383,
+      "absolute_volume_change": 0.0029906113264882017
+    },
+    {
+      "time": 0.1,
+      "enthalpy_solid": 0.03833495005723708,
+      "raw_volume": 0.038307735193049815,
+      "display_volume": 0.036818869840587576,
+      "absolute_volume_change": 0.0014888653524622389
+    },
+    {
+      "time": 0.145,
+      "enthalpy_solid": 0.001054552131395492,
+      "raw_volume": 0.0010100646952780094,
+      "display_volume": 0.0006121240927961083,
+      "absolute_volume_change": 0.0003979406024819011
+    }
+  ],
+  "asymmetric": [
+    {
+      "time": 0,
+      "enthalpy_solid": 1.0,
+      "raw_volume": 0.9993549877213294,
+      "display_volume": 0.9993549877213294,
+      "absolute_volume_change": 0.0
+    },
+    {
+      "time": 0.025,
+      "enthalpy_solid": 0.7095599396107173,
+      "raw_volume": 0.7093027057314599,
+      "display_volume": 0.7073554176612492,
+      "absolute_volume_change": 0.0019472880702107176
+    },
+    {
+      "time": 0.05,
+      "enthalpy_solid": 0.6056878801510762,
+      "raw_volume": 0.6051773246149762,
+      "display_volume": 0.6035700320326939,
+      "absolute_volume_change": 0.0016072925822823159
+    },
+    {
+      "time": 0.1,
+      "enthalpy_solid": 0.4779927735706392,
+      "raw_volume": 0.4779148463077801,
+      "display_volume": 0.47620337813400077,
+      "absolute_volume_change": 0.001711468173779318
+    },
+    {
+      "time": 0.145,
+      "enthalpy_solid": 0.4004310714969689,
+      "raw_volume": 0.40043346297353155,
+      "display_volume": 0.3987571930189034,
+      "absolute_volume_change": 0.0016762699546281623
+    }
+  ]
+}

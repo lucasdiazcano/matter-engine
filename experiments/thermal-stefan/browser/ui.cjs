@@ -1,0 +1,13 @@
+const {chromium}=require('playwright'),spart=require('@sparticuz/chromium').default,assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:await spart.executablePath(),args:[...spart.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const p=await b.newPage({viewport:{width:1280,height:900}});let errors=[];
+p.on('pageerror',e=>errors.push(String(e)));await p.goto('http://127.0.0.1:8793/web/');await p.waitForFunction(()=>window.ready);
+await p.locator('#case').selectOption('asymmetric');await p.waitForFunction(()=>lab.inspect().kind==='asymmetric');
+await p.locator('#frame').fill('38');await p.waitForFunction(()=>lab.inspect().frame===38);
+const initial=await p.evaluate(()=>lab.inspect());
+const box=await p.locator('canvas').boundingBox();await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await p.mouse.move(box.x+box.width/2+90,box.y+box.height/2+25);await p.mouse.up();
+assert.notEqual((await p.evaluate(()=>lab.inspect())).az,initial.az);
+await p.locator('#reset').click();assert.equal((await p.evaluate(()=>lab.inspect())).az,1.05);
+await p.locator('#play').click();await p.waitForFunction(()=>lab.inspect().frame!==38);await p.locator('#play').click();const stopped=await p.evaluate(()=>lab.inspect());await p.waitForTimeout(300);assert.equal((await p.evaluate(()=>lab.inspect())).frame,stopped.frame);assert.equal(stopped.playing,false);
+await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal((await p.evaluate(()=>lab.inspect())).glError,0);assert.deepEqual(errors,[]);
+console.log(JSON.stringify({initial,stopped,mobile:await p.evaluate(()=>lab.inspect()),errors}));await b.close();})().catch(e=>{console.error(e);process.exit(1)});
