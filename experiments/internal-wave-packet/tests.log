@@ -1,0 +1,15 @@
+test_bad_N (test_wave.WaveTests.test_bad_N) ... ok
+test_bad_geometry (test_wave.WaveTests.test_bad_geometry) ... ok
+test_center (test_wave.WaveTests.test_center) ... ok
+test_dispersion (test_wave.WaveTests.test_dispersion) ... ok
+test_displacement_buoyancy (test_wave.WaveTests.test_displacement_buoyancy) ... ok
+test_energy (test_wave.WaveTests.test_energy) ... ok
+test_frequency_scaling (test_wave.WaveTests.test_frequency_scaling) ... ok
+test_grid_reproducible (test_wave.WaveTests.test_grid_reproducible) ... ok
+test_projected_equations (test_wave.WaveTests.test_projected_equations) ... ok
+test_rk4_convergence (test_wave.WaveTests.test_rk4_convergence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.480s
+
+OK

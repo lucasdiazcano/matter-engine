@@ -1,0 +1,44 @@
+{
+  "H": {
+    "projected_bounds_ndc": [
+      -0.4567405614601804,
+      0.3801139840812945,
+      -0.6784974458880659,
+      0.6943947444827354
+    ],
+    "min_margin_ndc": 0.3056052555172646,
+    "stream": {
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "24/1",
+      "duration": "5.041667",
+      "nb_frames": "121"
+    },
+    "unique_decoded_frames": 121,
+    "unique_cropped_frames": 121,
+    "unique_color_geometry_masks": 121,
+    "min_mask_pixel_change": 3743,
+    "sha256": "d0052f29c26a1abc95c51ac8751d8ffa6c7897944c81b9270a2487888b69ba7f"
+  },
+  "V": {
+    "projected_bounds_ndc": [
+      -0.8483879261603869,
+      0.7060553449168684,
+      -0.45441860707325604,
+      0.3524566276183553
+    ],
+    "min_margin_ndc": 0.15161207383961306,
+    "stream": {
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "24/1",
+      "duration": "5.041667",
+      "nb_frames": "121"
+    },
+    "unique_decoded_frames": 121,
+    "unique_cropped_frames": 121,
+    "unique_color_geometry_masks": 121,
+    "min_mask_pixel_change": 4099,
+    "sha256": "6bfa710d5bb8e2906188cdd1031d22551c98523db0288d3a4c52a1f88ac30419"
+  }
+}
