@@ -1,0 +1,13 @@
+{
+  "grid": 144,
+  "passes": 6,
+  "frames": 121,
+  "mass_integer_exact": true,
+  "minimum_changed_channels": 186399,
+  "maximum_changed_channels": 373762,
+  "sampled_mass_drift": [
+    0.004040438527808554,
+    4.724015422596928e-05
+  ],
+  "seconds": 82.03593612400005
+}

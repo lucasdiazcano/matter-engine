@@ -1,0 +1,82 @@
+[
+  {
+    "layout": "H",
+    "cutaway": false,
+    "zero_gradient_canvas_hash": "a539cc60ee8b4e69ebe789c5f6754c417c1f6fdbc7cdf6930d92af20645d4dcc",
+    "frames": [
+      0,
+      60,
+      120
+    ],
+    "unchanged": true,
+    "stats": {
+      "index": 120,
+      "paused": true,
+      "zero": true,
+      "cutaway": false,
+      "draws": 1,
+      "triangles": 2,
+      "gl": 0
+    }
+  },
+  {
+    "layout": "H",
+    "cutaway": true,
+    "zero_gradient_canvas_hash": "1129baeba0d817ba5f9e2fd014f992b825d0cda701e7e18fb9ab6166a5fb58e5",
+    "frames": [
+      0,
+      60,
+      120
+    ],
+    "unchanged": true,
+    "stats": {
+      "index": 120,
+      "paused": true,
+      "zero": true,
+      "cutaway": true,
+      "draws": 1,
+      "triangles": 2,
+      "gl": 0
+    }
+  },
+  {
+    "layout": "V",
+    "cutaway": false,
+    "zero_gradient_canvas_hash": "d155e72e0ebf68fd0e872a8efc8fbf250b70c6771f0d051635bfc567278b46dc",
+    "frames": [
+      0,
+      60,
+      120
+    ],
+    "unchanged": true,
+    "stats": {
+      "index": 120,
+      "paused": true,
+      "zero": true,
+      "cutaway": false,
+      "draws": 1,
+      "triangles": 2,
+      "gl": 0
+    }
+  },
+  {
+    "layout": "V",
+    "cutaway": true,
+    "zero_gradient_canvas_hash": "6951d161c115a2b7d4919cdb7298c279cbd1f032c29fb3d0bc0d1bf13cf06f6c",
+    "frames": [
+      0,
+      60,
+      120
+    ],
+    "unchanged": true,
+    "stats": {
+      "index": 120,
+      "paused": true,
+      "zero": true,
+      "cutaway": true,
+      "draws": 1,
+      "triangles": 2,
+      "gl": 0
+    }
+  }
+]

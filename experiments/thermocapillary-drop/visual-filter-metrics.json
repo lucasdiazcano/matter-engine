@@ -1,0 +1,11 @@
+{
+  "raw": {
+    "roi_pixels": 19599,
+    "highpass_chroma_rms": 0.012212358630019309
+  },
+  "filtered": {
+    "roi_pixels": 19599,
+    "highpass_chroma_rms": 0.0026147853598455385
+  },
+  "ratio": 0.2141097751107727
+}

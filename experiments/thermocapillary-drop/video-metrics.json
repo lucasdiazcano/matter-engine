@@ -1,0 +1,34 @@
+{
+  "H": {
+    "stream": {
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "24/1",
+      "duration": "10.083333",
+      "nb_frames": "242"
+    },
+    "unique_decoded_optical": 121,
+    "unique_decoded_slice": 121,
+    "unique_interior_optical": 121,
+    "unique_interior_slice": 121,
+    "ssim_min": 0.99839,
+    "ssim_mean": 0.9988259380165289,
+    "sha256": "7bd479f4de776782d7858a38d325717cf0a3071e59388463b3855202d00fc532"
+  },
+  "V": {
+    "stream": {
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "24/1",
+      "duration": "10.083333",
+      "nb_frames": "242"
+    },
+    "unique_decoded_optical": 121,
+    "unique_decoded_slice": 121,
+    "unique_interior_optical": 121,
+    "unique_interior_slice": 121,
+    "ssim_min": 0.997894,
+    "ssim_mean": 0.9986325289256198,
+    "sha256": "424435bd4a7c94b43ce9e74e311df037cea815283e9a92e42b07e242ead00ed9"
+  }
+}
