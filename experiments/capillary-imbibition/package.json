@@ -1,0 +1,1 @@
+{"name":"matter-capillary-imbibition-witness","private":true,"type":"module","scripts":{"test":"python3.12 -m unittest -v","data":"python3.12 benchmark.py","capture":"node capture.cjs"},"dependencies":{"three":"0.180.0","@sparticuz/chromium":"158.0.0","playwright":"1.62.1"}}
