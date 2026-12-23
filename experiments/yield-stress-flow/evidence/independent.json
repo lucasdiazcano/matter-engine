@@ -1,0 +1,6 @@
+{
+  "profiles": 144,
+  "velocity_queries": 3024,
+  "max_velocity_error_over_peak": 5.7583435105633344e-11,
+  "max_relative_flow_error": 1.4367047383586169e-09
+}

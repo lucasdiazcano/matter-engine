@@ -1,0 +1,24 @@
+{
+  "before": "t = 0.37 (model time)",
+  "paused": "t = 0.65 (model time)",
+  "after": "t = 0.65 (model time)",
+  "resumed": "t = 0.72 (model time)",
+  "layout": {
+    "width": 390,
+    "scrollWidth": 390,
+    "errors": [
+      0,
+      0
+    ],
+    "sizes": [
+      [
+        357,
+        124
+      ],
+      [
+        357,
+        124
+      ]
+    ]
+  }
+}
