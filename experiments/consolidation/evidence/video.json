@@ -1,0 +1,30 @@
+{
+  "H": {
+    "frames": 192,
+    "duration": 8,
+    "width": 1920,
+    "height": 1080,
+    "unique_decoded": 192,
+    "subject_motion_frames": 191,
+    "subject_mean_transition": 0.6605134606361389,
+    "SSIM": 0.997792,
+    "software_capture_median_ms": 369.19774549999966,
+    "draw_calls": [
+      32
+    ]
+  },
+  "V": {
+    "frames": 192,
+    "duration": 8,
+    "width": 1080,
+    "height": 1920,
+    "unique_decoded": 192,
+    "subject_motion_frames": 191,
+    "subject_mean_transition": 0.6597529649734497,
+    "SSIM": 0.997525,
+    "software_capture_median_ms": 288.5053630000002,
+    "draw_calls": [
+      32
+    ]
+  }
+}
