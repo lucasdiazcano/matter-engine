@@ -1,6 +1,0 @@
-{
-  "equal_mass_degeneracy": "Naive s*s-p discriminant left a spurious nonzero gap due to cancellation. Replaced with hypot(k*(1/m1-1/m2), 2*k*cos(q/2)/sqrt(m1*m2)); exact equal-mass test passes.",
-  "render_first_pass": "Instanced displacement rings looked decorative and obscured neighboring masses. Replaced by actual signed displacement traces, reducing submitted triangles from 145200 to 129072.",
-  "native_preview_first_pass": "Stage edges and noisy lighting in 48-spp still; expanded physical background and used 64 samples without unavailable denoiser.",
-  "transient_limit": "Finite ramp causes small leakage in stop band; steady-state attenuation prediction must not be presented as measured transient dB."
-}
