@@ -44,3 +44,16 @@ See [SECURITY.md](SECURITY.md). This is a local research prototype, not a hosted
 Development security smoke: `npm run test:security`. It starts a
 loopback-only server and verifies that synthetic credential-shaped files
 cannot be served. It never uses real secrets.
+
+## Hosted laboratory
+
+The public static laboratory is built from this source with
+`npm ci --ignore-scripts && npm run build -- --base=/matter-engine/`.
+Deploy only the contents of `dist/` to the root of `gh-pages` with an
+empty `.nojekyll` file. The public site is
+https://lucasdiazcano.github.io/matter-engine/.
+
+If WebGL 2 is unavailable, the same 3D simulation runs with a CPU-side
+orthographic Beer–Lambert projection. Append `?view=cpu` to select that
+view deliberately. It is a diagnostic view without the GPU's directional
+shadow transport; it is not a separate solver.

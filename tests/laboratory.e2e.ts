@@ -4,7 +4,7 @@ test('laboratory pauses, advances, injects and resets',async({page})=>{
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error'&&/shader|GL_INVALID|THREE/i.test(m.text()))errors.push(m.text());});
  await page.goto('/');
- const c=page.locator('canvas');
+ const c=page.locator('canvas:visible');
  await page.getByRole('button',{name:'Pause'}).click();
  await page.getByRole('button',{name:'Reset'}).click();
  await expect(c).toHaveAttribute('data-ticks','0');
